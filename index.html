@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+<title>AP Human Geography — Unit 3: Cultural Patterns and Processes</title>
+<style>
+:root{
+  --parchment:#f5eeDC; --parchment2:#efe5c8; --ink:#2c2318; --ink-soft:#5a4d3a;
+  --stamp-red:#a33b2e; --stamp-blue:#2e5a7a; --stamp-green:#4a6b3a; --gold:#b8860b;
+  --card:#fffdf5; --line:#d8c9a3; --ok:#2f7d4f; --warn:#b26a1f; --bad:#a33b2e;
+  --shadow:0 3px 10px rgba(60,45,20,.18);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:Georgia,'Times New Roman',serif; background:var(--parchment); color:var(--ink); min-height:100vh;
+  background-image:radial-gradient(circle at 20% 10%, rgba(184,134,11,.06), transparent 40%),radial-gradient(circle at 85% 80%, rgba(46,90,122,.05), transparent 45%);}
+h1,h2,h3,h4{font-family:Georgia,serif; letter-spacing:.4px;}
+button{font-family:inherit; cursor:pointer;}
+header{background:linear-gradient(160deg,#2c2318,#453723); color:#f0e6cd; padding:18px 24px 14px; border-bottom:4px double var(--gold);}
+header h1{font-size:1.35rem; font-variant:small-caps; letter-spacing:1.5px;}
+header .sub{font-size:.85rem; color:#cdbd97; font-style:italic; margin-top:2px;}
+nav{display:flex; flex-wrap:wrap; gap:6px; padding:10px 20px; background:#3b3020; border-bottom:2px solid var(--gold); position:sticky; top:0; z-index:50;}
+nav button{background:transparent; border:1px solid #7a6a48; color:#e8dcbc; padding:6px 13px; border-radius:4px; font-size:.85rem; transition:.15s;}
+nav button:hover{background:#544529;}
+nav button.active{background:var(--gold); color:#241d10; border-color:var(--gold); font-weight:bold;}
+nav button.locked{opacity:.45;}
+nav button .lockic{font-size:.75rem;}
+main{max-width:1000px; margin:0 auto; padding:26px 18px 80px;}
+.view{display:none;} .view.on{display:block;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:8px; box-shadow:var(--shadow); padding:20px 22px; margin-bottom:18px;}
+.card h2{font-variant:small-caps; color:var(--stamp-blue); border-bottom:2px solid var(--line); padding-bottom:6px; margin-bottom:12px;}
+.card h3{color:var(--ink-soft); margin:14px 0 8px;}
+.muted{color:var(--ink-soft); font-size:.9rem;}
+.small{font-size:.82rem;}
+.tag{display:inline-block; font-size:.7rem; padding:2px 8px; border-radius:10px; border:1px solid var(--line); background:var(--parchment2); color:var(--ink-soft); margin-left:6px; vertical-align:middle; font-family:Verdana,sans-serif;}
+.tag.core{background:#dfe9db; border-color:#9db78f; color:#33512a;}
+.tag.dok1{background:#e7edf3; color:#2e5a7a;} .tag.dok2{background:#e9efdf; color:#4a6b3a;}
+.tag.dok3{background:#f3ead9; color:#8a5a12;} .tag.dok4{background:#f0dfdc; color:#a33b2e;}
+.btn{background:var(--stamp-blue); color:#fff; border:none; padding:9px 18px; border-radius:5px; font-size:.92rem; box-shadow:var(--shadow);}
+.btn:hover{filter:brightness(1.12);}
+.btn.gold{background:var(--gold);} .btn.green{background:var(--ok);} .btn.red{background:var(--stamp-red);}
+.btn.ghost{background:transparent; color:var(--stamp-blue); border:1.5px solid var(--stamp-blue); box-shadow:none;}
+.btn:disabled{opacity:.5; cursor:not-allowed;}
+.btn.sm{padding:5px 12px; font-size:.8rem;}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;}
+/* Passport */
+.passport-topic{border:1.5px solid var(--line); border-radius:8px; padding:14px; background:var(--card); position:relative;}
+.passport-topic h4{font-size:.95rem; color:var(--stamp-blue);}
+.meter{height:9px; background:var(--parchment2); border-radius:5px; margin-top:8px; overflow:hidden; border:1px solid var(--line);}
+.meter>div{height:100%; background:linear-gradient(90deg,var(--stamp-blue),var(--ok)); border-radius:5px; transition:width .5s;}
+.stamp{position:absolute; top:8px; right:10px; font-size:1.5rem; transform:rotate(-12deg); opacity:0; transition:.4s;}
+.stamp.got{opacity:1;}
+.stagecard{border:2px solid var(--line); border-radius:10px; padding:16px; background:var(--card); box-shadow:var(--shadow);}
+.stagecard.locked{opacity:.55; background:var(--parchment2);}
+.stagecard h3{color:var(--stamp-red); font-variant:small-caps;}
+/* Flashcards */
+.fcard{max-width:520px; margin:0 auto; perspective:1200px; cursor:pointer;}
+.fcard-inner{position:relative; width:100%; min-height:260px; transition:transform .5s; transform-style:preserve-3d;}
+.fcard.flipped .fcard-inner{transform:rotateY(180deg);}
+.fface{position:absolute; inset:0; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; border:2px solid var(--gold); border-radius:12px; background:var(--card); padding:24px; box-shadow:var(--shadow); text-align:center;}
+.fface.back{transform:rotateY(180deg); background:#fbf6e7;}
+.fface .term{font-size:1.5rem; font-weight:bold; color:var(--stamp-blue);}
+.fface .def{font-size:1rem; line-height:1.55;}
+.audio-btn{background:var(--stamp-red); color:#fff; border:none; width:46px; height:46px; border-radius:50%; font-size:1.2rem; box-shadow:var(--shadow);}
+.audio-btn.sm{width:30px; height:30px; font-size:.8rem;}
+.audio-btn:disabled{background:#bbb;}
+/* Quiz options */
+.opt{display:block; width:100%; text-align:left; margin:7px 0; padding:11px 14px; border:1.5px solid var(--line); border-radius:6px; background:var(--card); font-size:.95rem; transition:.15s;}
+.opt:hover{border-color:var(--stamp-blue); background:#f3f7fa;}
+.opt.right{background:#e2efe2; border-color:var(--ok); font-weight:bold;}
+.opt.wrong{background:#f6e2df; border-color:var(--bad);}
+.opt:disabled{cursor:default;}
+/* Drag & drop */
+.chip{display:inline-block; padding:8px 14px; border:1.5px solid var(--stamp-blue); border-radius:20px; background:#eef4f8; margin:5px; cursor:grab; font-size:.88rem; user-select:none;}
+.chip.sel{outline:3px solid var(--gold); background:#fdf3d7;}
+.chip.done{opacity:.35; cursor:default;}
+.bin{border:2px dashed var(--line); border-radius:8px; min-height:90px; padding:10px; background:var(--parchment2); transition:.15s;}
+.bin.over{border-color:var(--gold); background:#f7edd2;}
+.bin h4{font-size:.85rem; color:var(--ink-soft); margin-bottom:6px; text-align:center;}
+.bin .placed{display:inline-block; padding:4px 10px; margin:3px; border-radius:14px; font-size:.78rem; background:var(--card); border:1px solid var(--line);}
+.bin .placed.ok{border-color:var(--ok); background:#e2efe2;}
+.bin .placed.no{border-color:var(--bad); background:#f6e2df; text-decoration:line-through;}
+/* Blitz */
+.blitz-hud{display:flex; justify-content:space-between; font-family:Verdana,sans-serif; font-size:.9rem; background:#3b3020; color:#f0e6cd; padding:9px 16px; border-radius:6px; margin-bottom:14px;}
+.blitz-hud b{color:var(--gold);}
+/* Chat / debate */
+.chatbox{max-height:430px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:14px; background:var(--parchment2); margin-bottom:12px;}
+.msg{margin:9px 0; padding:11px 14px; border-radius:9px; max-width:88%; line-height:1.5; font-size:.93rem; white-space:pre-wrap;}
+.msg.ai{background:#e9e1cd; border:1px solid var(--line);}
+.msg.me{background:#dfe9f0; border:1px solid #b3c8d6; margin-left:auto;}
+.msg.judge{background:#f5e9d0; border:2px solid var(--gold);}
+.msg .who{font-size:.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--ink-soft); margin-bottom:4px; font-family:Verdana,sans-serif;}
+textarea{width:100%; min-height:90px; padding:10px; border:1.5px solid var(--line); border-radius:6px; font-family:inherit; font-size:.95rem; background:var(--card); resize:vertical;}
+input[type=text],input[type=password],select{padding:8px 10px; border:1.5px solid var(--line); border-radius:5px; font-family:inherit; font-size:.9rem; background:var(--card);}
+/* Grading */
+.gr-row{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--line);}
+.gr-ic{font-size:1.1rem; width:26px; text-align:center; flex-shrink:0;}
+.gr-pt{font-weight:bold; font-size:.85rem; color:var(--stamp-blue); width:70px; flex-shrink:0;}
+.feedback-good{background:#e6efe6; border-left:4px solid var(--ok); padding:10px 14px; border-radius:0 6px 6px 0; margin:8px 0;}
+.feedback-bad{background:#f6e9e7; border-left:4px solid var(--bad); padding:10px 14px; border-radius:0 6px 6px 0; margin:8px 0;}
+.spin{display:inline-block; width:16px; height:16px; border:3px solid var(--line); border-top-color:var(--stamp-blue); border-radius:50%; animation:sp 1s linear infinite; vertical-align:middle;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.banner{padding:10px 16px; border-radius:6px; margin-bottom:14px; font-size:.9rem;}
+.banner.info{background:#e7edf3; border:1px solid #b3c8d6;}
+.banner.warn{background:#f7edd2; border:1px solid var(--gold);}
+video{width:100%; border-radius:8px; border:2px solid var(--line); background:#000;}
+.vgrid{display:grid; grid-template-columns:1fr; gap:22px;}
+.scorebar{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0;}
+.scorebar .pt{width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:Verdana,sans-serif; font-size:.8rem; border:2px solid var(--line); background:var(--parchment2);}
+.scorebar .pt.won{background:var(--ok); color:#fff; border-color:var(--ok);}
+.scorebar .pt.lost{background:var(--bad); color:#fff; border-color:var(--bad);}
+canvas#vmap{border:2px solid var(--line); border-radius:8px; background:#f3ecd8; cursor:crosshair; max-width:100%;}
+.footer-note{text-align:center; color:var(--ink-soft); font-size:.78rem; margin-top:40px; font-style:italic;}
+table.report{width:100%; border-collapse:collapse; font-size:.88rem;}
+table.report th,table.report td{border:1px solid var(--line); padding:7px 10px; text-align:left;}
+table.report th{background:var(--parchment2); font-variant:small-caps;}
+.bigscore{font-size:2.6rem; text-align:center; color:var(--stamp-blue); font-weight:bold; margin:10px 0;}
+.confetti{font-size:1.6rem; text-align:center;}
+@media(max-width:640px){ main{padding:16px 10px 60px;} .card{padding:14px;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎭 Unit 3 · Cultural Patterns and Processes</h1>
+  <div class="sub">An interactive expedition through culture, language, and religion — earn your Geographer's Passport</div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div class="footer-note">Built from the AP® Human Geography CED (© College Board), AMSCO Unit 1 materials, and Paul's study library. AI grading: cold reader, warm explanations.</div>
+</body>
+<script>
+"use strict";
+/* ============================ UNIT 3 DATA ============================ */
+const U = {
+num: 3,
+title: "Cultural Patterns and Processes",
+emoji: "🎭",
+subtitle: "An interactive expedition through culture, language, and religion — earn your Geographer's Passport",
+intro: "Culture is the invisible cargo every human carries — food, faith, words, and ways of building — and this unit tracks how it originates in hearths, spreads across the globe, and rewrites the landscape it touches. You'll learn to read streets like documents, classify how ideas travel, and explain why some religions circle the planet while others stay home.",
+
+TOPICS: {
+  "3.1":{name:"Introduction to Culture", lo:"PSO-3.A"},
+  "3.2":{name:"Cultural Landscapes", lo:"PSO-3.B/C"},
+  "3.3":{name:"Cultural Patterns", lo:"PSO-3.D"},
+  "3.4":{name:"Types of Diffusion", lo:"IMP-3.A"},
+  "3.5":{name:"Historical Causes of Diffusion", lo:"SPS-3.A"},
+  "3.6":{name:"Contemporary Causes of Diffusion", lo:"SPS-3.A"},
+  "3.7":{name:"Diffusion of Religion and Language", lo:"IMP-3.B"},
+  "3.8":{name:"Effects of Diffusion", lo:"SPS-3.B"}
+},
+
+/* tier: "core" = named in CED essential knowledge; "plus" = enrichment.
+   a: exact mp3 filename in /audio (null = no recording). */
+VOCAB: [
+{t:"Acculturation", topic:"3.8", tier:"core", a:"01 Acculturation.mp3",
+ d:"The partial, often two-way process in which a minority group adopts some traits of a dominant host culture (language, dress, food) while keeping core elements of its own. It sits between full cultural retention and complete assimilation."},
+{t:"Architectural Structure", topic:"3.2", tier:"core", a:"02 Architectural Structure.mp3",
+ d:"The form and style of buildings as a visible expression of a culture's values, materials, and environment — folk forms like stilt houses reflect local resources, while standardized ranch houses and big-box stores read as placeless popular culture."},
+{t:"Artifacts, Mentifacts, and Sociofacts", topic:"3.1", tier:"plus", a:"03 Artifacts, Mentifacts, and Sociofacts.mp3",
+ d:"The three parts of the culture complex: artifacts are tangible objects (a smartphone, a cathedral), mentifacts are intangible ideas (a language, the concept of karma), and sociofacts are organizing institutions (family, government, schools)."},
+{t:"Buddhism", topic:"3.7", tier:"core", a:"04 Buddhism.mp3",
+ d:"A universalizing religion (~500 million adherents) founded by Siddhartha Gautama with a hearth in northeastern India. It diffused along trade routes and via missionaries — famously promoted by the emperor Ashoka — into Southeast and East Asia while largely fading from its own hearth."},
+{t:"Built Environment", topic:"3.2", tier:"plus", a:"05 Built Environment.mp3",
+ d:"The human-made surroundings of daily life — buildings, roads, parks, and land-use patterns. Geographers read it as physical evidence of the culture, economy, and power relations of the people who constructed it."},
+{t:"Charter Group", topic:"3.2", tier:"plus", a:"06 Charter Group.mp3",
+ d:"The first culturally cohesive group to settle an area, which sets the dominant legal, linguistic, and land-use patterns later arrivals must adapt to — Zelinsky's 'first effective settlement,' like the English imprint on New England."},
+{t:"Christian Denominations in the United States", topic:"3.3", tier:"plus", a:"07 Christian Denominations in the United States.mp3",
+ d:"The regional patchwork of U.S. Christianity — Baptists across the Bible Belt Southeast, Lutherans in the Scandinavian-settled upper Midwest, Catholics in the Northeast and Southwest, Latter-day Saints around Utah — patterns that trace directly to historical migration streams."},
+{t:"Christianity", topic:"3.7", tier:"core", a:"08 Christianity.mp3",
+ d:"The world's largest religion (~2.4 billion adherents), a universalizing monotheistic faith with a 1st-century hearth in the Levant. It spread hierarchically through the Roman Empire after Constantine's conversion, then globally by relocation via European colonization and missionaries."},
+{t:"Confucianism", topic:"3.7", tier:"plus", a:"09 Confucianism.mp3",
+ d:"A Chinese ethical-philosophical system from the teachings of Confucius, stressing filial piety, education, and social order rather than worship of a deity. It diffused into Korea, Japan, and Vietnam, where it commonly blends syncretically with Buddhism and Daoism."},
+{t:"Countering Language Extinction", topic:"3.6", tier:"plus", a:"10 Countering Language Extinction.mp3",
+ d:"Deliberate efforts to save endangered languages through immersion schools, media, documentation, and official status. Hebrew's revival into Israel's national language is the most cited success; Welsh, Irish, and Hawaiian programs follow the same playbook."},
+{t:"Cultural Assimilation", topic:"3.8", tier:"core", a:"11 Cultural Assimilation.mp3",
+ d:"The more complete, usually one-way absorption of a minority group into a dominant culture, with the original language, customs, and identity largely abandoned. It can be voluntary over generations or coerced, as in forced-assimilation policies aimed at Indigenous peoples."},
+{t:"Cultural Imperialism", topic:"3.6", tier:"plus", a:"12 Cultural Imperialism.mp3",
+ d:"The promotion or imposition of a politically and economically powerful culture's values, language, and media on another society, often displacing local traditions. Critics point to global American media, brands, and English as engines of homogenization."},
+{t:"Cultural Traits", topic:"3.1", tier:"core", a:"13 Cultural Traits.mp3",
+ d:"The individual building blocks of a culture — a specific food preference, ritual, architectural style, or land-use practice. Related traits bundle into culture complexes, and complexes sharing a spatial extent define culture regions."},
+{t:"Culture", topic:"3.1", tier:"core", a:"14 Culture.mp3",
+ d:"The shared practices, technologies, attitudes, and behaviors a society transmits across generations by learning, not biology. Geographers study it spatially: where traits arise (hearths), how they spread (diffusion), and how they mark landscapes."},
+{t:"Denominations", topic:"3.7", tier:"plus", a:"15 Denominations.mp3",
+ d:"Organized branches within a larger religious tradition that share a faith but differ in doctrine or governance — Baptists, Methodists, and Lutherans within Protestantism. Smaller breakaway groups are called sects."},
+{t:"Dialects", topic:"3.7", tier:"core", a:"16 Dialects.mp3",
+ d:"Regional or social variants of one language differing in vocabulary, pronunciation, and grammar while staying mutually intelligible — Appalachian English, Cockney. Their boundaries are mapped with isoglosses and reflect settlement history and isolation."},
+{t:"Diaspora", topic:"3.5", tier:"plus", a:"17 Diaspora.mp3",
+ d:"The dispersal of a people from their homeland — forced or voluntary — and the communities they build abroad while keeping a shared identity, like the Jewish, African, and Chinese diasporas. Diasporas are engines of relocation diffusion."},
+{t:"Diffusion", topic:"3.4", tier:"core", a:"18 Diffusion.mp3",
+ d:"The spread of a cultural trait or idea outward from its hearth across space and time. Two families: relocation diffusion (carriers physically migrate) and expansion diffusion — contagious, hierarchical, and stimulus."},
+{t:"Environmental Determinism", topic:"3.1", tier:"plus", a:"19 Environmental Determinism.mp3",
+ d:"The discredited theory that climate and terrain directly dictate culture and societal development. Rejected for erasing human agency and for justifying colonial and racist hierarchies; possibilism replaced it."},
+{t:"Ethnic Cleansing and Genocide", topic:"3.3", tier:"plus", a:"20 Ethnic Cleansing and Genocide.mp3",
+ d:"Ethnic cleansing is the forced removal of an ethnic or religious group from a territory to make it homogeneous; genocide is the intentional destruction of such a group. Bosnia, Rwanda, the Holocaust, and the Rohingya expulsion are grim examples."},
+{t:"Ethnic Enclaves", topic:"3.3", tier:"plus", a:"21 Ethnic Enclaves.mp3",
+ d:"A relatively small area, usually urban, where an ethnic minority concentrates surrounded by a different dominant population. Enclaves grow through chain migration and mutual support — but can also reflect discrimination that limited housing options."},
+{t:"Ethnic Islands", topic:"3.3", tier:"plus", a:"22 Ethnic Islands.mp3",
+ d:"Small rural clusters of an ethnic group amid a different population, typically formed when immigrants settled farmland together — Amish communities in Pennsylvania and Ohio, or German and Scandinavian farm settlements in the upper Midwest."},
+{t:"Ethnic Neighborhoods", topic:"3.2", tier:"core", a:"23 Ethnic Neighborhoods.mp3",
+ d:"Urban districts where one ethnic group's language, businesses, and institutions visibly dominate the landscape — Chinatown, Little Italy, Little Havana. They preserve identity and ease arrival, though some reflect past segregation."},
+{t:"Ethnic Provinces", topic:"3.3", tier:"plus", a:"24 Ethnic Provinces.mp3",
+ d:"A large regional concentration of an ethnic group that shapes an entire territory's culture and politics — French-speaking Québec, the Hispanic borderlands of the U.S. Southwest. Far larger in scale than islands, enclaves, or neighborhoods."},
+{t:"Ethnicity", topic:"3.3", tier:"core", a:"25 Ethnicity.mp3",
+ d:"Identification with a group sharing common ancestry, homeland, language, religion, or tradition. Unlike race — a social construction based on perceived physical traits — ethnicity is grounded in shared cultural heritage and is often self-identified."},
+{t:"Ethnocentrism", topic:"3.1", tier:"core", a:"26 Ethnocentrism.mp3",
+ d:"Judging other cultures by the standards of your own, usually treating your own as normal or superior. It contrasts with cultural relativism and historically underpinned colonialism and discriminatory policy."},
+{t:"Folk Culture", topic:"3.1", tier:"core", a:"27 Folk Culture.mp3",
+ d:"The traditional practices of small, homogeneous, often rural and isolated groups, passed on orally across generations. It originates anonymously, diffuses slowly by relocation, stays tied to the local environment, and produces distinctive landscapes."},
+{t:"Fundamentalism vs. Extremism", topic:"3.7", tier:"plus", a:"28 Fundamentalism vs. Extremism.mp3",
+ d:"Fundamentalism is strict adherence to a faith's foundational, literal principles — a belief orientation, not inherently violent. Extremism concerns methods: the willingness to use violence or coercion to impose beliefs on others."},
+{t:"Gender and Sex", topic:"3.3", tier:"core", a:"29 Gender and Sex.mp3",
+ d:"Sex refers to biological characteristics; gender is the socially constructed set of roles and expectations a culture attaches to them, varying across places and time. Geographers map gender through gaps in education, labor, and mobility."},
+{t:"Global vs. Ethnic Religions", topic:"3.7", tier:"core", a:"30 Global vs. Ethnic Religions.mp3",
+ d:"Global (universalizing) religions seek converts everywhere and spread through expansion diffusion — Christianity, Islam, Buddhism. Ethnic religions are tied to one people and territory, acquired by birth, and travel mainly by relocation — Judaism, Hinduism."},
+{t:"Hinduism", topic:"3.7", tier:"core", a:"31 Hinduism.mp3",
+ d:"The world's largest ethnic religion (~1.2 billion adherents), with no single founder and a hearth in the Indus Valley over 4,000 years ago. Because it seeks no converts, it has spread almost entirely by relocation with the Indian diaspora, staying concentrated in India and Nepal."},
+{t:"Indo-European Language Family", topic:"3.7", tier:"core", a:"32 Indo-European Language Family.mp3",
+ d:"The world's largest language family — roughly half of humanity — spanning Germanic, Romance, Balto-Slavic, and Indo-Iranian branches. Its origin is debated between the Kurgan steppe-conquest hypothesis and the Anatolian farming-spread hypothesis."},
+{t:"Interfaith and Intrafaith Boundaries", topic:"3.7", tier:"plus", a:"33 Interfaith and Intrafaith Boundaries.mp3",
+ d:"Interfaith boundaries divide areas dominated by different religions (Muslim Pakistan / Hindu India, the Sahel's Christian–Muslim line); intrafaith boundaries divide branches of the same religion (Sunni–Shia, Protestant–Catholic Northern Ireland). Both are frequent flashpoints."},
+{t:"Islam", topic:"3.7", tier:"core", a:"34 Islam.mp3",
+ d:"A universalizing monotheistic religion (~1.9 billion adherents) founded in the 7th century CE with a hearth at Mecca and Medina. It diffused fast by contagious and hierarchical expansion through conquest, then by relocation along trade routes; Sunni majority, Shia minority."},
+{t:"Islamism", topic:"3.7", tier:"plus", a:"35 Islamism.mp3",
+ d:"A political ideology holding that Islam should shape law, governance, and public life — a spectrum from electoral movements to a militant minority. It must be distinguished from Islam itself, which most of its 1.9 billion adherents practice with no political program."},
+{t:"Judaism", topic:"3.7", tier:"core", a:"36 Judaism.mp3",
+ d:"The oldest major monotheistic faith and an ethnic religion (~15 million adherents) with a hearth in the Levant about 4,000 years ago. Because it seeks no converts, it spread almost entirely by relocation through the diaspora, concentrating today in Israel and the United States."},
+{t:"Kinship", topic:"3.1", tier:"plus", a:"37 Kinship.mp3",
+ d:"The socially recognized web of relationships by blood, marriage, or adoption that structures family, inheritance, and obligation. Kinship networks help explain chain migration and the formation of ethnic enclaves."},
+{t:"Landscape as Text", topic:"3.2", tier:"core", a:"38 Landscape as Text.mp3",
+ d:"The idea that a landscape can be 'read' like a document: buildings, signs, land use, and monuments are clues to the values, power structures, and history of the people who shaped it. The core method of cultural landscape analysis."},
+{t:"Language", topic:"3.3", tier:"core", a:"39 Language.mp3",
+ d:"A system of mutually agreed-upon symbols used to communicate — and the primary vehicle for transmitting culture across generations. Its distribution maps the historical movement, conquest, and interaction of peoples."},
+{t:"Language Dominance", topic:"3.6", tier:"core", a:"40 Language Dominance.mp3",
+ d:"When one language holds superior political, economic, or social power in a territory, pressuring speakers of other languages to adopt it for school, work, and government. Dominance drives language shift and is a leading cause of extinction."},
+{t:"Language Extinction", topic:"3.6", tier:"core", a:"41 Language Extinction.mp3",
+ d:"The death of a language when no one speaks it natively or daily and transmission to children stops. Nearly half of the world's ~7,000 languages are endangered, squeezed by globalization and dominant languages like English."},
+{t:"Language Families", topic:"3.7", tier:"core", a:"42 Language Families.mp3",
+ d:"The largest classification level: all languages descended from a common but distant proto-language. Indo-European is biggest by speakers, followed by Sino-Tibetan; Afro-Asiatic, Niger-Congo, and Austronesian are other majors."},
+{t:"Language Groups", topic:"3.7", tier:"plus", a:"43 Language Groups.mp3",
+ d:"A subdivision below the branch level of a family: languages with a relatively recent shared origin and strong similarities — within Germanic, the West Germanic group (English, German, Dutch) versus the North Germanic group (Swedish, Danish, Norwegian)."},
+{t:"Lingua Franca", topic:"3.5", tier:"core", a:"44 Lingua Franca.mp3",
+ d:"A common language adopted for communication between speakers of different native tongues, typically for trade or diplomacy — Swahili in East Africa, Latin in medieval Europe, and English as today's global standard."},
+{t:"Monotheistic vs. Polytheistic Religions", topic:"3.7", tier:"plus", a:"45 Monotheistic vs. Polytheistic Religions.mp3",
+ d:"Monotheistic faiths worship one God (Christianity, Islam, Judaism); polytheistic faiths recognize many deities (Hinduism, Shintoism). The deity-count distinction is separate from the universalizing/ethnic distinction — don't conflate the two axes."},
+{t:"Official Language", topic:"3.3", tier:"plus", a:"46 Official Language.mp3",
+ d:"A language designated by law for courts, legislation, and public administration. States may have one (France), several (Switzerland's four; India's Hindi and English), or none federally (the United States) — and the choice is politically charged in multilingual countries."},
+{t:"Pidgins and Creoles", topic:"3.5", tier:"core", a:"47 Pidgins and Creoles.mp3",
+ d:"A pidgin is a simplified contact language with no native speakers, invented so groups without a shared tongue can trade. When a pidgin becomes a community's fully developed mother tongue — like Haitian Creole — creolization has produced a new language."},
+{t:"Placelessness", topic:"3.2", tier:"plus", a:"48 Placelessness.mp3",
+ d:"Edward Relph's term for the loss of a location's unique character when standardized global landscapes — franchise strips, chain stores, identical airports — make one place indistinguishable from another. The opposite of a strong sense of place."},
+{t:"Popular ('Pop') Culture", topic:"3.1", tier:"core", a:"49 Popular Pop Culture.mp3",
+ d:"The fast-changing practices and tastes of large, heterogeneous, mostly urban societies, diffused rapidly and widely through media and commerce. It usually has an identifiable commercial origin, spreads hierarchically from world cities, and homogenizes landscapes."},
+{t:"Possibilism", topic:"3.1", tier:"plus", a:"50 Possibilism.mp3",
+ d:"The view that the environment sets constraints and offers opportunities, but people choose among responses using culture and technology. It replaced environmental determinism and restores human agency to explanations of cultural difference."},
+{t:"Religion", topic:"3.3", tier:"core", a:"51 Religion.mp3",
+ d:"A system of beliefs, practices, and rituals concerning the sacred that binds a community and guides conduct. Geographers approach it spatially: hearths, diffusion routes, sacred spaces, boundaries, and its imprint on the landscape."},
+{t:"Sacred Spaces", topic:"3.7", tier:"plus", a:"52 Sacred Spaces.mp3",
+ d:"Places a religious group treats as holy — Mecca, Jerusalem, Varanasi and the Ganges, Bodh Gaya — often marked by pilgrimage, ritual, and restricted access. Sacred sites shape landscapes and tourism, and overlapping claims fuel conflict."},
+{t:"Segregation", topic:"3.3", tier:"plus", a:"53 Segregation.mp3",
+ d:"The spatial separation of groups by race, ethnicity, or religion — de jure when mandated by law (Jim Crow, apartheid) or de facto when produced by inequality and practices like redlining. Its effects on housing, schooling, and jobs persist for generations."},
+{t:"Sense of Place", topic:"3.3", tier:"core", a:"54 Sense of Place.mp3",
+ d:"The distinctive character and emotional meaning people attach to a location, built from its features, history, and lived experience. Regional patterns of language, religion, and ethnicity feed it — and placelessness erodes it."},
+{t:"Shamanism and Animism", topic:"3.7", tier:"plus", a:"55 Shamanism and Animism.mp3",
+ d:"Animism holds that natural objects — rivers, mountains, animals — possess spirits; shamanism adds a specialist who mediates between human and spirit worlds through trance and ritual. Both are typically local, ethnic, and orally transmitted."},
+{t:"Social Distance", topic:"3.3", tier:"plus", a:"56 Social Distance.mp3",
+ d:"The perceived separation and level of acceptance between social groups — how willing one group is to live near, work with, or marry into another. It shows up spatially as residential segregation and is measured with tools like the Bogardus scale."},
+{t:"Spread of Islam", topic:"3.7", tier:"core", a:"57 Spread of Islam.mp3",
+ d:"From the Mecca–Medina hearth, Islam reached North Africa, Iberia, and Central Asia within about a century of 622 CE through conquest (contagious + hierarchical expansion), then travelled by relocation and stimulus diffusion with merchants — which is why distant Indonesia is now the most populous Muslim country."},
+{t:"Syncretism", topic:"3.8", tier:"core", a:"58 Syncretism.mp3",
+ d:"The creative blending of two or more cultural or religious traditions into a new hybrid form — Vodou and Santería fusing West African religions with Roman Catholicism. Closely tied to stimulus diffusion: the idea arrives, but gets remade locally."},
+{t:"Territoriality", topic:"3.3", tier:"plus", a:"59 Territoriality.mp3",
+ d:"The attempt by a group or individual to claim, control, and defend a bounded space and what's inside it — from a neighborhood's turf to a sovereign state's borders. It underlies both cultural conflict and the political organization of space."},
+{t:"Toponymy", topic:"3.7", tier:"core", a:"60 Toponymy.mp3",
+ d:"The study of place names as cultural evidence: Spanish saints' names across the U.S. Southwest, Indigenous names like Chicago, or renamings after regime change (Leningrad back to St. Petersburg). Toponyms let you read settlement history and power off a map."},
+{t:"Topophilia", topic:"3.2", tier:"plus", a:"61 Topophilia.mp3",
+ d:"Yi-Fu Tuan's term for the love of place — the strong affective bond between people and a particular location. It explains place attachment, preservation movements, and the reluctance to migrate."},
+{t:"Universalizing vs. Local Religions", topic:"3.7", tier:"core", a:"62 Universalizing vs. Local Religions.mp3",
+ d:"Universalizing religions claim truth for all people, actively seek converts, and spread by expansion and relocation diffusion (Christianity, Islam, Buddhism, Sikhism). Local/ethnic religions are bound to a people and place, joined by birth, and move mainly by relocation (Hinduism, Judaism)."},
+{t:"Vernacular Regions", topic:"3.3", tier:"plus", a:"63 Vernacular Regions.mp3",
+ d:"Regions that exist in people's mental maps rather than on official documents — 'the South,' 'the Bible Belt,' 'Dixie.' Their fuzzy, contested edges are drawn by shared identity and perception, not measurable boundaries."},
+{t:"World's Major Religions", topic:"3.7", tier:"core", a:"64 World's Major Religions.mp3",
+ d:"By adherents: Christianity (~2.4B), Islam (~1.9B), Hinduism (~1.2B), Buddhism (~500M), then Sikhism (~25M) and Judaism (~15M). For the exam, know each faith's hearth, its universalizing or ethnic character, and its dominant mode of diffusion."},
+{t:"Christianity's U.S. Denominational Map", topic:"3.3", tier:"plus", a:null,
+ d:"Shorthand for the exam skill of linking U.S. religious regions to migration history: Lutheran upper Midwest = Scandinavian settlement; Baptist Southeast = the Bible Belt; Catholic Southwest = Hispanic heritage. Read denomination maps as migration maps."},
+{t:"Cultural Relativism", topic:"3.1", tier:"core", a:null,
+ d:"The practice of understanding and evaluating a culture by its own standards and internal logic rather than by the observer's. The disciplined antidote to ethnocentrism — and the attitude the CED pairs against it."},
+{t:"Sequent Occupancy", topic:"3.2", tier:"core", a:null,
+ d:"The idea that successive societies each leave their cultural imprint on a place, stacking layers that shape the present landscape — like Mexico City layering Spanish colonial and modern forms atop the Aztec capital Tenochtitlán."},
+{t:"Centripetal and Centrifugal Forces", topic:"3.3", tier:"core", a:null,
+ d:"Centripetal forces (a shared language, faith, or identity) bind a society together; centrifugal forces (linguistic, ethnic, or religious divisions) pull it apart. Language, ethnicity, and religion can play either role depending on context."},
+{t:"Hearth", topic:"3.4", tier:"core", a:null,
+ d:"The place where a cultural trait, innovation, or idea originates before diffusing outward — the Arabian Peninsula for Islam, the Indus Valley for Hinduism, world cities for most pop-culture trends."},
+{t:"Time-Space Convergence", topic:"3.6", tier:"core", a:null,
+ d:"The shrinking of perceived distance between places as transport and communication technologies cut interaction time — a months-long sea voyage became a millisecond message. It is the accelerator pedal of contemporary cultural diffusion."},
+{t:"Cultural Convergence and Divergence", topic:"3.6", tier:"core", a:null,
+ d:"Convergence: cultures grow more alike through sustained interaction and shared media. Divergence: groups deliberately pull apart or protect distinctiveness, like resistance to globalized culture. The internet fuels both at once."},
+{t:"Multiculturalism", topic:"3.8", tier:"core", a:null,
+ d:"The coexistence — and often official celebration — of multiple cultural groups within one society, each keeping its distinct identity, as in Canada's official multiculturalism policy. One of the CED's four effects of diffusion, alongside acculturation, assimilation, and syncretism."},
+{t:"Sikhism", topic:"3.7", tier:"core", a:null,
+ d:"A universalizing monotheistic religion (~25 million adherents) founded by Guru Nanak around 1500 CE with a hearth in the Punjab of South Asia. The CED lists it with Christianity, Islam, and Buddhism as universalizing; most Sikhs remain in Punjab, with a global diaspora."},
+{t:"Glocalization", topic:"3.6", tier:"plus", a:null,
+ d:"The adaptation of a global product or practice to fit local culture — global reach, local flavor. McDonald's serving the McAloo Tikki in India is the classic case, and it is the standard rebuttal to claims that globalization simply erases local difference."}
+],
+
+VIDEOS: [
+ {file:"videos/1 Grad Unit 3 Cultural Patterns.mp4", title:"Video 1 · Cultural Patterns — Unit Overview",
+  blurb:"Watch first: how Unit 3 is framed — landscape as text, folk vs. pop culture, the diffusion toolkit, religion and language networks, and what happens when cultures collide.",
+  quiz:[
+   {q:"According to the video, Unit 3 makes up what share of the AP exam?", o:["5–8%","8–10%","12–17%","20–25%"], a:2},
+   {q:"The 'landscape as text' concept teaches students to act like:", o:["Statistical analysts","Architectural detectives reading buildings, roads, and signs as clues","Professional surveyors","Travel bloggers"], a:1},
+   {q:"In the culture complex, the English language and the concept of karma are examples of:", o:["Artifacts","Sociofacts","Mentifacts","Toponyms"], a:2},
+   {q:"The video's classroom example of placelessness is:", o:["A cathedral district in Rome","A highway strip of fast-food franchises identical in Ohio, Oregon, or overseas","A Chinatown market street","An Amish farm village"], a:1},
+   {q:"In the Spread of Islam case study, the religion's diffusion BEGINS with:", o:["Merchants using relocation and stimulus diffusion on trade routes","Rapid contagious and hierarchical expansion via military conquest from the Arabian Peninsula","Missionaries sailing to Southeast Asia","Colonial governments imposing it"], a:1},
+   {q:"The video calls Hinduism 'the massive ethnic exception' because it:", o:["Actively converts across every continent","Has over a billion adherents yet stays near its hearth, spreading almost entirely by relocation","Is the world's newest religion","Has no adherents outside India"], a:1},
+   {q:"Which pairing matches the video's account of cultural collision outcomes?", o:["Acculturation = complete one-way absorption","Assimilation = partial two-way exchange","Syncretism = old and new traditions blending into a hybrid, like Santería or Vodou","Multiculturalism = the extinction of minority cultures"], a:2}
+  ]},
+ {file:"videos/2 (Content)_Decoding_Cultural_Geography.mp4", title:"Video 2 · Decoding Cultural Geography — Content Deep Dive",
+  blurb:"Watch second: the content itself — culture traits and attitudes, reading cultural landscapes, the four diffusion types, and the global geography of language and religion.",
+  quiz:[
+   {q:"Culture, as geographers define it, is best described as:", o:["Traits inherited biologically at birth","Shared practices, attitudes, and technologies a society transmits through learning","Only the fine arts of a civilization","The physical environment of a region"], a:1},
+   {q:"Judging another culture's cuisine as 'weird' by your own standards is ______, while understanding it on that culture's own terms is ______.", o:["relativism; ethnocentrism","ethnocentrism; cultural relativism","assimilation; acculturation","divergence; convergence"], a:1},
+   {q:"McDonald's replacing beef with a spiced potato patty (McAloo Tikki) for India is the textbook case of:", o:["Relocation diffusion","Contagious diffusion","Stimulus diffusion","Hierarchical diffusion"], a:2},
+   {q:"A trend that jumps from world cities to big cities before ever reaching small towns is spreading by:", o:["Hierarchical diffusion","Contagious diffusion","Relocation diffusion","Stimulus diffusion"], a:0},
+   {q:"Universalizing religions like Christianity, Islam, and Buddhism differ from ethnic religions like Hinduism and Judaism because they:", o:["Are older","Actively seek converts and spread by expansion as well as relocation diffusion","Are tied to a single homeland","Never leave their hearths"], a:1},
+   {q:"The world's largest language family, spoken by roughly half of humanity, is:", o:["Sino-Tibetan","Afro-Asiatic","Indo-European","Austronesian"], a:2},
+   {q:"When a simplified trade pidgin becomes a community's native mother tongue — like Haitian Creole — the process is called:", o:["Creolization","Toponymy","Language dominance","Denominationalism"], a:0}
+  ]}
+],
+
+stage1: {
+ target: "I can define culture, its traits and attitudes, the four types of diffusion, and the hearths and categories of the world's major religions and languages.",
+ blurb: "Audio flashcards, a vocab blitz, the Religion Hearth Lineup, sorting games, and Odd One Out — stock your cultural toolkit.",
+ lineup: {
+  title:"Religion Hearth Lineup", icon:"🕌",
+  intro:"Five faiths report for inspection. Match each religion chip to its hearth, diffusion story, and universalizing-or-ethnic type. Read every card first — the adherent counts and hearths are the fingerprints.",
+  items:[
+   {p:"Christianity", props:"Universalizing · hearth in the 1st-century Levant · ~2.4 billion adherents", use:"Spread hierarchically through the Roman Empire, then worldwide by relocation via colonization and missionaries"},
+   {p:"Islam", props:"Universalizing · hearth at Mecca and Medina, 7th century CE · ~1.9 billion adherents", use:"Explosive contagious + hierarchical expansion via conquest, then relocation along trade routes to Indonesia"},
+   {p:"Hinduism", props:"Ethnic · hearth in the Indus Valley over 4,000 years ago · ~1.2 billion adherents, no single founder", use:"Stays concentrated near the hearth; spreads almost entirely by relocation with the Indian diaspora"},
+   {p:"Buddhism", props:"Universalizing · hearth in northeastern India, 6th–5th century BCE · ~500 million adherents", use:"Carried along trade routes and by Ashoka's missionaries into East and Southeast Asia — while fading in its own hearth"},
+   {p:"Judaism", props:"Ethnic · hearth in the Levant ~4,000 years ago · ~15 million adherents, the oldest major monotheism", use:"Dispersed by diaspora — relocation diffusion — concentrating today in Israel and the United States"}
+  ]
+ },
+ sortRounds: [
+  {title:"Universalizing or Ethnic?", bins:["Universalizing","Ethnic"], items:[
+    ["Christianity",0],["Islam",0],["Buddhism",0],["Sikhism",0],
+    ["Hinduism",1],["Judaism",1],["Shintoism",1],["Traditional animist faiths",1]]},
+  {title:"Artifact, Mentifact, or Sociofact?", bins:["Artifact","Mentifact","Sociofact"], items:[
+    ["A smartphone",0],["A Gothic cathedral",0],["A pair of blue jeans",0],
+    ["Belief in karma",1],["The English language",1],["A taboo against eating pork",1],
+    ["The nuclear family",2],["A public school system",2],["A caste system",2]]},
+  {title:"Ethnic Neighborhood, Island, or Province?", bins:["Neighborhood/enclave (urban)","Island (small & rural)","Province (large & regional)"], items:[
+    ["San Francisco's Chinatown",0],["Miami's Little Havana",0],["A Somali business district in Minneapolis",0],
+    ["An Amish farming community in Ohio",1],["A Scandinavian farm settlement in the Dakotas",1],
+    ["French-speaking Québec",2],["The Hispanic borderlands of the U.S. Southwest",2]]},
+  {title:"Climb the Language Ladder", bins:["Language family","Branch or group","Individual language or dialect"], items:[
+    ["Indo-European",0],["Sino-Tibetan",0],["Afro-Asiatic",0],
+    ["Germanic",1],["Romance",1],["West Germanic (English, German, Dutch)",1],
+    ["Spanish",2],["Appalachian English",2]]}
+ ],
+ oddSets: [
+  {items:["Christianity","Islam","Buddhism","Hinduism"], odd:3, why:"Hinduism is an ETHNIC religion; the other three are universalizing faiths that actively seek converts."},
+  {items:["Judaism","Hinduism","Shintoism","Sikhism"], odd:3, why:"Sikhism is universalizing (the CED groups it with Christianity, Islam, and Buddhism); the others are ethnic religions."},
+  {items:["Contagious","Hierarchical","Stimulus","Relocation"], odd:3, why:"Relocation diffusion requires carriers to physically migrate; the other three are types of EXPANSION diffusion."},
+  {items:["A smartphone","A cathedral","A kimono","The concept of karma"], odd:3, why:"Karma is a MENTIFACT (intangible idea); the others are artifacts — tangible objects a culture produces."},
+  {items:["Mecca","Varanasi and the Ganges","Jerusalem","A big-box superstore"], odd:3, why:"The first three are sacred spaces of major religions; a big-box store is the poster child of placeless commercial landscape."},
+  {items:["Vodou","Santería","Haitian Creole","Orthodox Judaism"], odd:3, why:"The first three are syncretic blends born of cultural contact (religions or language); Orthodox Judaism is a traditional branch of a single faith, not a hybrid."},
+  {items:["Latin","Swahili","English","Basque"], odd:3, why:"Latin, Swahili, and English have all served as lingua francas for speakers of different tongues; Basque is a language isolate that never played that role."},
+  {items:["Chinatown","Little Italy","Little Havana","Québec"], odd:3, why:"Québec is an ETHNIC PROVINCE — a huge regional concentration. The others are urban ethnic neighborhoods/enclaves."},
+  {items:["New England saltbox houses","Southeast Asian stilt houses","Navajo hogans","A franchise burger drive-thru"], odd:3, why:"The drive-thru is standardized popular-culture architecture; the others are folk architecture built from local materials and tradition."},
+  {items:["Hebrew","Welsh","Hawaiian","Sumerian"], odd:3, why:"Hebrew, Welsh, and Hawaiian are targets of successful revival campaigns; Sumerian is long extinct with no revival community."},
+  {items:["Sunni vs. Shia in Iraq","Protestant vs. Catholic in Northern Ireland","Baptist vs. Lutheran regions in the U.S.","Hindu India vs. Muslim Pakistan"], odd:3, why:"India–Pakistan is an INTERFAITH boundary between different religions; the others are intrafaith divisions within one religion."},
+  {items:["Toponyms on street signs","Architectural styles","Religious buildings","Ethnocentrism"], odd:3, why:"The first three are readable features of the cultural landscape — 'landscape as text.' Ethnocentrism is an attitude in the observer's head, not a mark on the land."},
+  {items:["English","Hindi","Spanish","Mandarin"], odd:3, why:"Mandarin belongs to the Sino-Tibetan family; English, Hindi, and Spanish are all Indo-European."}
+ ]
+},
+
+stage2: {
+ target: "I can apply cultural concepts — diffusion types, folk vs. pop culture, and the effects of cultural contact — to real-world cases and explain my reasoning.",
+ blurb: "Concept-diagnosis scenarios, the Diffusion Classifier, Folk-or-Pop calls, and AI-graded short answers.",
+ scenarios: {
+  title:"Culture Clinic", icon:"🩺",
+  intro:"Real-world vignettes walk into the clinic. Diagnose exactly which cultural concept explains each one — the distractors are close relatives, so read the symptoms carefully.",
+  bank:[
+   {sc:"A Korean immigrant family in Dallas learns English, works American jobs, and celebrates Thanksgiving — but at home they speak Korean, cook doenjang-jjigae, and observe Chuseok every fall.",
+    opts:["Assimilation","Acculturation","Syncretism","Ethnocentrism"], ans:1,
+    why:"Adopting SOME host-culture traits while retaining core original culture is acculturation. Assimilation would mean the Korean language and customs largely disappeared."},
+   {sc:"By the third generation, an immigrant family speaks only English, has no ties to the old country, and is culturally indistinguishable from their neighbors.",
+    opts:["Acculturation","Multiculturalism","Assimilation","Cultural relativism"], ans:2,
+    why:"Complete absorption into the host culture — original language and identity largely gone — is assimilation, the more total, one-way endpoint beyond acculturation."},
+   {sc:"Mexico's Día de los Muertos fuses Indigenous Aztec beliefs about honoring the dead with the Catholic calendar of All Saints' and All Souls' Days.",
+    opts:["Assimilation","Cultural imperialism","Acculturation","Syncretism"], ans:3,
+    why:"Two traditions blending into a genuinely new hybrid form is syncretism — neither culture absorbed the other; they created something new together."},
+   {sc:"Canada's official policy funds heritage-language schools and festivals so that Punjabi, Ukrainian, and Haitian communities each maintain distinct identities within one country.",
+    opts:["Multiculturalism","Assimilation","Segregation","Cultural convergence"], ans:0,
+    why:"Multiple groups coexisting with state support for their distinctness is multiculturalism — the opposite policy of forced assimilation, and different from segregation, which is imposed separation."},
+   {sc:"A tourist watches a meal eaten with hands in Ethiopia and declares it 'uncivilized — they should use forks like normal people.'",
+    opts:["Cultural relativism","Ethnocentrism","Possibilism","Territoriality"], ans:1,
+    why:"Judging another culture by your own standards — and ranking yours as 'normal' — is ethnocentrism. A relativist would ask what injera-based dining means within Ethiopian culture."},
+   {sc:"An anthropologist explains that arranged marriage in a community she studies makes sense within that society's kinship system and economic logic, without endorsing or condemning it.",
+    opts:["Ethnocentrism","Cultural imperialism","Cultural relativism","Fundamentalism"], ans:2,
+    why:"Understanding a practice by the culture's own internal logic is cultural relativism — the analytical stance geographers and anthropologists train for."},
+   {sc:"A 19th-century government forbids Indigenous children from speaking their native language at boarding schools, punishing them until they use only the national language.",
+    opts:["Voluntary acculturation","Syncretism","Glocalization","Forced assimilation"], ans:3,
+    why:"State coercion aimed at erasing a group's language and identity is forced assimilation — assimilation is not always voluntary, and this is the historical proof."},
+   {sc:"In Belgium, Dutch-speaking Flanders and French-speaking Wallonia feud over schools, budgets, and even which language appears first on signs, repeatedly threatening the country's unity.",
+    opts:["A centrifugal force","A centripetal force","Cultural convergence","A lingua franca"], ans:0,
+    why:"Linguistic division pulling a state apart is a centrifugal force. The same tool — language — acts centripetally where one shared tongue binds a nation together."}
+  ],
+  aiPrompt:"Invent ONE fresh AP Human Geography Unit 3 scenario in which a real-world cultural situation must be diagnosed with exactly one concept from: acculturation, assimilation, syncretism, multiculturalism, ethnocentrism, cultural relativism, centripetal force, centrifugal force. Make the three distractors closely related concepts."
+ },
+ classifier: {
+  title:"Diffusion Classifier", icon:"🧭",
+  intro:"Each item spread somehow. Classify the diffusion type: did people carry it (relocation), did it pass neighbor-to-neighbor (contagious), did it leapfrog down the urban ladder (hierarchical), or did the idea mutate to fit its new home (stimulus)?",
+  labels:["Relocation","Contagious","Hierarchical","Stimulus"],
+  bank:[
+   {r:"K-pop breaks first in Seoul, then Tokyo, Los Angeles, and London — hitting major world cities long before small towns hear of it.", a:2,
+    why:"Jumping between large or influential nodes while skipping the countryside is hierarchical diffusion — pop culture's signature route."},
+   {r:"McDonald's engineers the McAloo Tikki — a spiced potato burger — so its menu can succeed in largely beef-avoiding India.", a:3,
+    why:"The underlying idea (fast-food burger) spread, but the trait was modified to fit the receiving culture: stimulus diffusion."},
+   {r:"Mexican migrants settle in Chicago and bring Día de los Muertos ofrendas, taquerías, and Spanish-language parishes with them.", a:0,
+    why:"The trait moved because its carriers physically moved — relocation diffusion."},
+   {r:"The Ice Bucket Challenge floods social media as each participant nominates friends, who nominate their friends, until seemingly everyone has done it.", a:1,
+    why:"Person-to-person spread through direct contact, touching nearly everyone in its path — contagious diffusion (the internet just removes the distance friction)."},
+   {r:"Japanese chefs in 1960s Los Angeles invent the California Roll — avocado and crab standing in for raw tuna — to win over hesitant American diners.", a:3,
+    why:"Sushi's core idea diffused but was deliberately adapted to local tastes: stimulus diffusion. (The chefs' migration was relocation; the ROLL itself is the modification.)"},
+   {r:"An Amish congregation buys farmland in a new state and re-establishes its dress, dialect, and buggy-first roads there.", a:0,
+    why:"A migrating community carrying its culture wholesale to a new location is relocation diffusion — folk culture's usual way of traveling."},
+   {r:"Blue denim jeans appear first among trendsetters in Paris, Tokyo, and New York after Hollywood films showcase them, only later reaching provincial towns.", a:2,
+    why:"Media-fueled adoption flowing from influential world cities downward through the urban hierarchy is hierarchical diffusion."},
+   {r:"A new slang word invented in one friend group spreads through a high school hallway conversation by conversation until the whole school uses it.", a:1,
+    why:"Direct person-to-person transmission through proximity, no hierarchy involved — contagious diffusion."},
+   {r:"After Emperor Constantine converts, Christianity flows from the imperial court through Roman governors and city elites to the provinces.", a:2,
+    why:"Adoption cascading from the most powerful person and places downward is hierarchical diffusion — conversion of the top pulled the rest of the ladder along."},
+   {r:"Muslim merchants sailing Indian Ocean trade routes settle in Sumatran port towns, establishing Islam in what is now Indonesia.", a:0,
+    why:"Traders physically relocating along routes and carrying their faith with them is relocation diffusion — the later, quieter phase of Islam's spread."},
+   {r:"Reggaeton spreads block-by-block through San Juan neighborhoods as friends share mixtapes at parties and car windows.", a:1,
+    why:"Neighbor-to-neighbor spread through everyday contact regardless of status is contagious diffusion."},
+   {r:"Buddhist stupa architecture travels to East Asia, where builders transform the dome into the multi-tiered pagoda tower.", a:3,
+    why:"The sacred-architecture concept diffused but was reworked into a distinct local form — stimulus diffusion written in wood and stone."}
+  ],
+  aiPrompt:"Invent ONE fresh, vivid real-world item (music, food, fashion, religion, tech, or slang) whose spread clearly exemplifies exactly one of: relocation, contagious, hierarchical, or stimulus diffusion. Make it concrete and modern where possible."
+ },
+ binary: {
+  title:"Folk or Popular?", icon:"🪗",
+  intro:"Two cultural worlds: slow, local, and handmade — or fast, global, and mass-produced. Call each vignette.",
+  choices:["Folk culture","Popular culture"],
+  bank:[
+   {ev:"An Amish community raises a neighbor's barn by hand in a single day, using techniques passed down orally for generations.", a:0,
+    why:"Rural, homogeneous, orally transmitted, and environmentally bound — folk culture's full signature."},
+   {ev:"A 15-second dance goes from one creator's phone to 40 countries in the same week via a video app.", a:1,
+    why:"Rapid, media-driven, global diffusion from an identifiable origin is popular culture at internet speed."},
+   {ev:"A Navajo weaver teaches her granddaughter the regional pattern their family has used for generations, dyed with local plants.", a:0,
+    why:"Anonymous origins, generational transmission, local materials — folk culture, tied tightly to place."},
+   {ev:"A commercial strip outside town has the same ten franchises, signs, and parking lots you'd find outside a thousand other towns.", a:1,
+    why:"Standardized, commercial, placeless landscape is popular culture's imprint — the look-alike strip is its monument."},
+   {ev:"At a Louisiana family gathering, zydeco musicians play accordion and washboard tunes learned by ear from elders.", a:0,
+    why:"Locally rooted music transmitted by imitation within a small community — folk culture (even when pop artists later borrow it)."},
+   {ev:"Sneaker fans camp overnight in Tokyo, London, and New York for the same globally marketed shoe released simultaneously everywhere.", a:1,
+    why:"A commercial product launched hierarchically through world cities to a heterogeneous global market — popular culture."},
+   {ev:"Villagers in Southeast Asia build houses on stilts of local bamboo, a design suited to monsoon floods and taught by doing.", a:0,
+    why:"Architecture answering the local environment with local materials and inherited technique is folk culture in built form."},
+   {ev:"A Korean drama series streams to 190 countries the day it airs, spawning fashion trends on several continents.", a:1,
+    why:"Mass-media diffusion to huge heterogeneous audiences worldwide is popular culture — hallyu is a textbook case."}
+  ]
+ },
+ sa: [
+  {q:"Explain why universalizing and ethnic religions show different spatial distributions. Support your answer with one religion of each type.",
+   pts:["States universalizing religions seek converts and spread by expansion (and relocation) diffusion, producing widespread distributions","States ethnic religions are tied to a people/place, gained by birth, and spread mainly by relocation, staying near the hearth","Names one valid example of each (e.g., Christianity/Islam/Buddhism/Sikhism vs. Hinduism/Judaism) linked correctly to the pattern"], lo:"IMP-3.B"},
+  {q:"Using the idea of 'landscape as text,' describe TWO features of a cultural landscape a geographer could read, and explain what each reveals about the people who made it.",
+   pts:["Identifies two legible landscape features (architecture, signage/toponyms, religious structures, land-use patterns, monuments...)","Explains what the first feature reveals (values, origins, power, wealth, migration history...)","Explains what the second feature reveals — a distinct insight, not a repeat"], lo:"PSO-3.B"},
+  {q:"Distinguish acculturation from assimilation, and give one concrete example showing the difference.",
+   pts:["Defines acculturation as partial adoption of host traits while retaining core original culture","Defines assimilation as more complete, usually one-way absorption where original identity is largely lost","Provides an example that clearly illustrates the contrast (e.g., a bilingual first generation vs. a monolingual third generation)"], lo:"SPS-3.B"},
+  {q:"Explain how the rise of English as a global lingua franca, accelerated by the internet, contributes to the endangerment of indigenous languages.",
+   pts:["Explains lingua franca status: English is adopted for trade, science, and online communication among non-native speakers","Explains the mechanism of language shift: dominance creates economic/social pressure so parents and youth abandon transmission of the local language","Connects technology/time-space convergence to the acceleration (internet content, media, and education concentrate in dominant languages)"], lo:"SPS-3.A"},
+  {q:"Explain how colonialism shaped the present-day distribution of ONE language or ONE religion outside its hearth region.",
+   pts:["Names a valid trait and colonial connection (Spanish/Catholicism in Latin America, English in India/Nigeria, French in West Africa, Portuguese in Brazil...)","Explains the diffusion mechanism (colonial administration, settlement, missionaries, schools imposing the trait — relocation plus hierarchical imposition)","Explains the lasting pattern today (official languages, lingua francas, dominant religion far from the hearth)"], lo:"SPS-3.A"},
+  {q:"Explain how religion or language can act as BOTH a centripetal force and a centrifugal force. Use one real-world example of each effect.",
+   pts:["Defines/illustrates centripetal: a shared language or faith unifying a state (e.g., Judaism and revived Hebrew in Israel, Islam in Saudi Arabia, Japanese in Japan)","Defines/illustrates centrifugal: linguistic or religious division straining a state (e.g., Belgium's language divide, Sunni–Shia tension in Iraq, India–Pakistan partition)","Explicitly states it is the same TYPE of trait producing opposite effects depending on whether it is shared or divides the population"], lo:"PSO-3.D"}
+ ]
+},
+
+stage3: {
+ target: "I can analyze maps of language and religion to explain diffusion processes, colonial imprints, cultural boundaries, and landscape change over time.",
+ blurb: "Two stimulus FRQs — a language-family map and a religious-adherence map — plus a three-map diffusion time-lapse challenge.",
+ frqs: [
+  {id:"vestria", title:"FRQ 1 · The Tongues of Vestria", icon:"🗺️",
+   intro:"The choropleth shows the dominant language family in each province of Vestria, a fictional continent colonized 200 years ago by the sea-faring Novian Empire, which ruled through coastal ports until independence 60 years ago. KEL = Keldic family, SUV = Suvan family, MAR = Mareni family, NOV = Novian (the former colonial language), TIQ† = Tiqua, a language isolate now spoken by about 300 elders.",
+   stim:{type:"choropleth", title:"Vestria: Dominant Language Family by Province", cols:6, rows:3,
+    cells:["R","B","B","g","g","R",
+           "B","B","w","g","m","m",
+           "R","B","g","g","m","R"],
+    cellLabels:["NOV","KEL","KEL","SUV","SUV","NOV",
+                "KEL","KEL","TIQ†","SUV","MAR","MAR",
+                "NOV","KEL","SUV","SUV","MAR","NOV"],
+    caption:"Red = Novian (colonial) dominant · Blue = Keldic · Green = Suvan · Gold = Mareni · Cream = Tiqua isolate (~300 speakers). Corner provinces are Vestria's port cities."},
+   stimDesc:"A 6x3 choropleth grid of a fictional continent. Three indigenous language families dominate contiguous blocks: Keldic (west), Suvan (center), Mareni (east). The former colonial language Novian dominates the four corner provinces, which are coastal port cities — a discontinuous coastal distribution. One interior province is labeled TIQ†, a dying language isolate with ~300 speakers.",
+   parts:[
+    {k:"A", q:"Define 'language family' and identify how many indigenous language families dominate provinces on the map (excluding Novian and Tiqua).", pt:"Defines a language family as a group of languages descended from a common, distant ancestral proto-language AND identifies three (Keldic, Suvan, Mareni)."},
+    {k:"B", q:"Describe the spatial distribution of Novian on the map.", pt:"Describes Novian as dominant in the four corner/coastal port provinces — a discontinuous, coastal, non-contiguous pattern separated by indigenous-language interiors."},
+    {k:"C", q:"Explain how Vestria's colonial history accounts for the distribution described in part B.", pt:"Explains that colonizers entered and governed through coastal ports, imposing their language via administration, trade, and schooling there, so the colonial tongue took root at entry points rather than the interior — a colonial imprint persisting after independence."},
+    {k:"D", q:"Explain why Novian likely serves as Vestria's lingua franca even though most Vestrians speak an indigenous language at home.", pt:"Explains a lingua franca as a common second language among groups with different native tongues; with three-plus families, the ex-colonial language is the neutral/established medium of trade, government, and education."},
+    {k:"E", q:"Explain ONE process shown or implied by the map that threatens Tiqua with extinction.", pt:"Explains language dominance/shift: surrounded by larger languages and the lingua franca, young speakers adopt dominant languages for school and work, transmission stops, and only elderly speakers remain (globalization/urbanization accepted with mechanism)."},
+    {k:"F", q:"Describe TWO strategies Vestria could use to revive Tiqua, citing the success of a real-world language revival such as Hebrew or Welsh.", pt:"Gives two valid strategies (immersion schools, official status, media/broadcasting, documentation, government funding) AND anchors to a real case: Hebrew's revival as Israel's national language or Welsh/Hawaiian/Irish programs."},
+    {k:"G", q:"Explain how studying Vestria's toponyms could reveal cultural history that this choropleth map hides.", pt:"Explains that place names preserve older or minority languages beneath the dominant one — evidence of earlier settlement layers (sequent occupancy), colonial renaming, or vanished groups that a 'dominant family' map cannot show."}
+   ]},
+  {id:"ostrelia", title:"FRQ 2 · Faiths of Ostrelia", icon:"🛐",
+   intro:"The choropleth shows the majority religion of each province of Ostrelia, a fictional continent. Solaris (gold) is a universalizing religion; its dissenting Riverine branch (green) split from it 300 years ago. The Veshite faith (blue) is an ethnic religion whose homeland surrounds the sacred Vesh River; VES·H marks its hearth province, home to the Great River Shrine and an annual pilgrimage. VES·D marks a distant port-city province with a large Veshite minority community established by migrants. MIX provinces have no majority.",
+   stim:{type:"choropleth", title:"Ostrelia: Majority Religion by Province", cols:6, rows:3,
+    cells:["m","m","m","o","B","B",
+           "m","m","g","o","B","m",
+           "m","g","g","m","m","B"],
+    cellLabels:["","","","MIX","VES","VES",
+                "","","RIV","MIX","VES·H","",
+                "","RIV","RIV","","","VES·D"],
+    caption:"Gold = Solaris (universalizing) · Green = Riverine branch of Solaris · Blue = Veshite (ethnic) · Orange = mixed frontier. VES·H = Veshite hearth & Great River Shrine; VES·D = distant Veshite diaspora enclave."},
+   stimDesc:"A 6x3 choropleth grid. The universalizing religion Solaris (gold) dominates most of the continent; its Riverine branch (green) forms a southwestern cluster. The ethnic Veshite religion (blue) forms a compact northeastern homeland around its hearth province VES·H (site of a sacred river shrine), plus one isolated blue province in the far southeast corner labeled VES·D — a port-city diaspora enclave. Two orange MIX provinces sit on the frontier between the Solaris and Veshite zones.",
+   parts:[
+    {k:"A", q:"Using evidence from the map, explain how Solaris's distribution supports classifying it as a universalizing religion.", pt:"Cites its widespread dominance across most provinces far beyond any single homeland AND links that to universalizing traits: seeking converts from all peoples, not tied to one place or ethnicity."},
+    {k:"B", q:"Explain the diffusion processes by which Solaris most likely came to cover most of the continent.", pt:"Explains expansion diffusion — contagious spread among neighboring populations and/or hierarchical spread via rulers or cities — with missionary activity; relocation may be included but expansion must be present."},
+    {k:"C", q:"Explain why the Veshite faith remains concentrated in a compact homeland around its hearth.", pt:"Explains ethnic-religion traits: membership by birth, no missionary conversion, identity fused with a specific people/territory (and here a sacred river), so it does not expand beyond its community."},
+    {k:"D", q:"Identify the diffusion process that best explains province VES·D, and describe how such a community typically forms.", pt:"Relocation diffusion — Veshite migrants moved to the distant port city (diaspora) and carried the faith; typically forms via chain migration into an urban ethnic enclave."},
+    {k:"E", q:"Explain how the Great River Shrine in VES·H, as a sacred space, likely shapes the cultural landscape and economy of that province.", pt:"Explains sacred space effects: shrine architecture, pilgrimage infrastructure (lodging, transport, markets), ritual use of the river, restrictions or reverence shaping land use — landscape and economy oriented to the holy site."},
+    {k:"F", q:"Identify the type of religious boundary running through the MIX provinces and explain ONE centrifugal consequence that could emerge there.", pt:"Identifies an INTERFAITH boundary (between two different religions) AND explains a plausible centrifugal outcome: political tension, contested holy sites or laws, separatism, discrimination, or conflict along the frontier."},
+    {k:"G", q:"Contrast the boundary between Solaris and its Riverine branch with the boundary in part F.", pt:"Identifies Solaris–Riverine as an INTRAFAITH boundary (branches/denominations of one religion, like Sunni–Shia or Protestant–Catholic) versus the interfaith boundary between different religions — the contrast must be explicit."}
+   ]}
+ ],
+ dataChallenge: {
+  title:"The Kaffa Wave: A Diffusion Time-Lapse", icon:"⏳",
+  intro:"Three maps, three dates, one cultural trait: kaffa, a spiced iced coffee invented in the capital of the fictional continent of Amara. Track how a taste conquers a continent — describe each map carefully, because your capstone must name the diffusion processes and the barrier hiding in plain sight.",
+  levels:[
+   {name:"1998 — The Hearth", desc:"Kaffa consumption by province, 1998",
+    note:"One dark province: the capital CAP, where a cafe chain invents kaffa. Everywhere else: none. The MTN provinces are a high mountain range with few roads.",
+    prompt:"Describe the 1998 distribution of kaffa. Where is its hearth, and what do you notice about the rest of the map?",
+    stim:{type:"choropleth", title:"Kaffa Consumption, 1998", cols:6, rows:3,
+     cells:["w","w","w","w","w","w",
+            "w","w","B","w","w","w",
+            "w","w","w","w","w","w"],
+     cellLabels:["","","","","MTN","",
+                 "","","CAP","","MTN","",
+                 "","","","","MTN",""],
+     caption:"Dark blue = kaffa widely consumed · Cream = not consumed. CAP = capital city (hearth). MTN = mountain provinces."}},
+   {name:"2008 — The Leap", desc:"Kaffa consumption by province, 2008",
+    note:"The capital's neighbors are now light blue (some consumption). But look: the two far-off CITY provinces went fully dark while rural provinces between them stayed cream — and everything beyond the MTN wall is untouched.",
+    prompt:"Describe what changed by 2008. Which provinces adopted kaffa, which were skipped, and where has it failed to reach?",
+    stim:{type:"choropleth", title:"Kaffa Consumption, 2008", cols:6, rows:3,
+     cells:["B","w","b","w","w","w",
+            "w","b","B","b","w","w",
+            "w","w","b","w","w","w"],
+     cellLabels:["CITY","","","","MTN","",
+                 "","","CAP","","MTN","",
+                 "","","","","MTN",""],
+     caption:"Dark = widespread · Light blue = emerging · Cream = none. Kaffa jumped to the distant CITY province while skipping rural provinces in between; nothing east of the mountains."}},
+   {name:"2018 — The Flood (and the Twist)", desc:"Kaffa consumption by province, 2018",
+    note:"West of the mountains, nearly everything is dark or light blue. East of the MTN wall, provinces remain cream — except the far corner, labeled K*, where a local chain sells a hot, cardamom-spiced 'kaffa chai' adapted to eastern tastes after a recipe crossed by rail.",
+    prompt:"Describe the 2018 pattern. What role do the MTN provinces appear to play, and what is unusual about province K*?",
+    stim:{type:"choropleth", title:"Kaffa Consumption, 2018", cols:6, rows:3,
+     cells:["B","B","B","w","w","w",
+            "B","B","B","b","w","w",
+            "b","B","B","w","w","b"],
+     cellLabels:["CITY","","","","MTN","",
+                 "","","CAP","","MTN","",
+                 "","","","","MTN","K*"],
+     caption:"West of the mountain wall: saturation. East: still cream — except K*, where a modified hot spiced 'kaffa chai' has taken hold."}}
+  ],
+  finalQ:"Using all three maps, explain the diffusion of kaffa across Amara: name and justify the diffusion type shown by the 2008 leap to the CITY province, the type shown by the spread around the capital, the role played by the MTN provinces, and the process that produced K*'s 'kaffa chai.' (5–8 sentences)",
+  pts:["Identifies HIERARCHICAL diffusion for the 1998→2008 jump from capital to distant large city, noting it skipped intervening rural provinces",
+   "Identifies CONTAGIOUS (expansion) diffusion for the outward, neighbor-to-neighbor spread around the capital and cities through 2018",
+   "Explains the MTN provinces as a PHYSICAL BARRIER to diffusion that slowed or blocked spread eastward (few roads, low interaction)",
+   "Identifies STIMULUS diffusion at K*: the underlying kaffa idea crossed the barrier but was modified (hot, spiced 'kaffa chai') to fit local tastes"]
+ }
+},
+
+stage4: {
+ name: "Reading the World",
+ target: "I can evaluate competing claims about globalization and culture, and interpret an everyday landscape as evidence of cultural process.",
+ blurb: "Debate a fiery critical theorist on globalization, then sketch and defend a cultural landscape you actually know.",
+ debate: {
+  title:"The Great Debate", intro:"Claude takes the podium as Dr. Renata Voss, a critical theorist convinced that globalization is cultural imperialism with better marketing. You argue the other side: that cultural exchange, glocalization, and syncretism show local cultures adapting and creating, not dying. Three rounds; the Judge scores claim, reasoning, and evidence.",
+  topics:[
+   "Resolved: Globalization is cultural imperialism — a bulldozer flattening the world's local cultures into one placeless monoculture.",
+   "Resolved: The global dominance of English does more harm than good to the world's cultures."
+  ],
+  aiRole:"Dr. Renata Voss, critical theorist of cultural imperialism",
+  myRole:"The Defender of Cultural Exchange (glocalization, syncretism, local agency)",
+  persona:"You are Dr. Renata Voss, a passionate critical theorist of cultural imperialism. You argue with conviction that globalization is a one-way transmission of power: dominant economies export their media, brands, language, and consumer habits, eroding folk cultures, killing languages (roughly half of the world's ~7,000 are endangered), and manufacturing placeless landscapes of identical franchises. You cite real phenomena accurately — the global reach of American media and fast food, English crowding out indigenous languages, homogenized skylines and strip malls, Relph's placelessness — and never invent facts or statistics. You speak vividly, with moral urgency but scholarly precision. When the student lands a strong point about glocalization, syncretism, or local agency (the McAloo Tikki, K-pop's counterflow, Santería, language revivals like Hebrew and Welsh), concede its force honestly before arguing it is the exception that proves the rule. Stay respectful, incisive, and relentlessly on-topic."
+ },
+ sketch: {
+  title:"Read Your Cultural Landscape", icon:"🖼️",
+  intro:"Choose a street, block, or town center you know personally. Sketch it from memory on the canvas: buildings, signs, shops, places of worship, monuments — every cultural marker you can recall. Then name it and list three markers you drew. A professor of cultural geography will interview you about what your landscape reveals — because after this unit, no street should ever look 'ordinary' to you again.",
+  namePlaceholder:"Name the place (street, neighborhood, or town center)…",
+  traitsLabel:"List THREE cultural markers you drew (signage or language, architecture, food places, religious sites, place names…):",
+  needBoth:"The professor needs both a place name and your three cultural markers before the interview can begin.",
+  interviewSys:"You are a warm but rigorous professor of cultural geography conducting a Socratic interview about a student's hand-drawn sketch of a real place they know: {NAME}. The cultural markers they identified are: {TRAITS}. Ask EXACTLY three numbered questions, ONE at a time, waiting for each answer. Question 1 must probe what their markers reveal when the landscape is read as text — whose culture, values, or power is written into the signs, architecture, or place names they drew. Question 2 must probe layers and origins: evidence of sequent occupancy, ethnic imprint, migration history, or a charter group — who was there before, and what traces remain? Question 3 must probe placelessness versus sense of place: which drawn elements could be anywhere on Earth, which could ONLY be there, and what that balance means for the place's future. Push for specific, concrete reasoning tied to Unit 3 concepts (landscape as text, toponymy, ethnic neighborhoods, folk vs. popular culture, diffusion, syncretism) — warmly challenge vague answers once before moving on. After the third answer, give a closing reflection that QUOTES at least two of the student's own phrases back to them, names the strongest geographic thinking they showed, and leaves them with one question about their place to carry with them."
+ }
+},
+
+BOSS_MC: [
+ {q:"Which best defines culture as geographers use the term?", o:["The genetic traits shared by a population","Shared practices, technologies, attitudes, and behaviors transmitted by a society through learning","The physical environment surrounding a settlement","The fine arts produced by a civilization's elite"], a:1, lo:"PSO-3.A", t:"3.1"},
+ {q:"A journalist describes a foreign festival as 'bizarre and backward' compared with holidays at home. An anthropologist instead explains the festival's meaning within its own society. Their attitudes are, respectively:", o:["Cultural relativism; ethnocentrism","Ethnocentrism; cultural relativism","Possibilism; determinism","Assimilation; acculturation"], a:1, lo:"PSO-3.A", t:"3.1"},
+ {q:"Which of the following is a mentifact rather than an artifact or sociofact?", o:["A mosque's minaret","The belief in reincarnation","A public school district","A traditional fishing boat"], a:1, lo:"PSO-3.A", t:"3.1"},
+ {q:"A neighborhood shows Spanish mission-era street names, a Chinese gate from a later immigrant era, and modern glass condominiums. The layered landscape best illustrates:", o:["Placelessness","Sequent occupancy","Environmental determinism","Contagious diffusion"], a:1, lo:"PSO-3.B", t:"3.2"},
+ {q:"A traveler notes that a franchise-lined commercial strip 'could be anywhere in the country.' The concept describing this loss of local distinctiveness is:", o:["Topophilia","Sense of place","Placelessness","Territoriality"], a:2, lo:"PSO-3.B", t:"3.2"},
+ {q:"Bilingual storefronts, a Buddhist temple, and Vietnamese street names concentrated in one urban district are landscape evidence of:", o:["An ethnic neighborhood shaping the use of space","A formal administrative region","Cultural convergence eliminating diversity","A functional region organized around a node"], a:0, lo:"PSO-3.C", t:"3.2"},
+ {q:"In Belgium, persistent tension between Dutch-speaking Flanders and French-speaking Wallonia shows that language can act as:", o:["A centripetal force","A centrifugal force","A lingua franca","A creole"], a:1, lo:"PSO-3.D", t:"3.3"},
+ {q:"French-speaking Québec, where an ethnic group's culture dominates a large territory's politics and landscape, is best classified as an ethnic:", o:["Enclave","Island","Province","Neighborhood"], a:2, lo:"PSO-3.D", t:"3.3"},
+ {q:"McDonald's created the McAloo Tikki, a spiced potato burger, to succeed in largely beef-avoiding India. This adaptation exemplifies:", o:["Relocation diffusion","Stimulus diffusion","Contagious diffusion","Hierarchical diffusion"], a:1, lo:"IMP-3.A", t:"3.4"},
+ {q:"A fashion trend appears in Paris, New York, and Tokyo, then in national capitals, and only later in small towns. This spread is best described as:", o:["Contagious diffusion","Relocation diffusion","Hierarchical diffusion","Stimulus diffusion"], a:2, lo:"IMP-3.A", t:"3.4"},
+ {q:"Amish families migrate to new farmland and re-establish their dialect, dress, and farming practices there. The Amish culture spread by:", o:["Relocation diffusion","Contagious expansion diffusion","Hierarchical diffusion","Stimulus diffusion"], a:0, lo:"IMP-3.A", t:"3.4"},
+ {q:"Swahili developed in East Africa as a common tongue enabling trade among speakers of many different languages. Swahili functions as a:", o:["Language isolate","Lingua franca","Dialect","Toponym"], a:1, lo:"SPS-3.A", t:"3.5"},
+ {q:"Haitian Creole, a fully developed mother tongue that grew out of contact between French colonizers and enslaved Africans, best illustrates how colonialism produced:", o:["Language extinction","An official language","Creolization — a new cultural form from interaction","Linguistic divergence into separate families"], a:2, lo:"SPS-3.A", t:"3.5"},
+ {q:"A once-isolated village now streams global media, and its teenagers increasingly use English online while abandoning the local language. The enabling process compressing interaction across distance is:", o:["Environmental determinism","Time-space convergence","Sequent occupancy","Relocation diffusion"], a:1, lo:"SPS-3.A", t:"3.6"},
+ {q:"Global pop culture spreads worldwide, while some communities respond by deliberately reviving traditional dress, festivals, and languages. Together these trends illustrate:", o:["Cultural convergence and cultural divergence occurring simultaneously","Only cultural convergence","The end of folk culture everywhere","Contagious diffusion replacing all other types"], a:0, lo:"SPS-3.A", t:"3.6"},
+ {q:"Which list contains ONLY universalizing religions?", o:["Christianity, Islam, Buddhism, Sikhism","Christianity, Hinduism, Judaism, Islam","Hinduism, Judaism, Shintoism, Buddhism","Islam, Judaism, Sikhism, Buddhism"], a:0, lo:"IMP-3.B", t:"3.7"},
+ {q:"Despite having over a billion adherents, Hinduism remains overwhelmingly concentrated in South Asia primarily because it:", o:["Is a universalizing religion spreading by conquest","Is an ethnic religion that does not seek converts and spreads mainly by relocation","Was banned elsewhere by colonial powers","Requires pilgrimage to Mecca"], a:1, lo:"IMP-3.B", t:"3.7"},
+ {q:"Which language below does NOT belong to the Indo-European family?", o:["Hindi","Spanish","English","Mandarin Chinese"], a:3, lo:"IMP-3.B", t:"3.7"},
+ {q:"Santería, which blends West African Yoruba religious traditions with Roman Catholicism, is a classic example of:", o:["Assimilation","Ethnocentrism","Syncretism","Segregation"], a:2, lo:"SPS-3.B", t:"3.8"},
+ {q:"An immigrant family adopts the host country's language and workplace norms but continues to practice its religion and cook traditional food at home. This outcome of cultural contact is:", o:["Assimilation","Acculturation","Multiculturalism","Cultural divergence"], a:1, lo:"SPS-3.B", t:"3.8"}
+]
+};
+
+"use strict";
+/* ================= SHARED ENGINE (data-driven by global U) ================= */
+const TOPICS = U.TOPICS, VOCAB = U.VOCAB, VIDEOS = U.VIDEOS, BOSS_MC = U.BOSS_MC;
+const $ = s => document.querySelector(s);
+const el = (tag, attrs={}, html="") => { const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } e.innerHTML=html; return e; };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* ---------- progress ---------- */
+const SKEY = "aphug_u" + U.num;
+const DEFAULT_PROGRESS = () => ({ boxes:{}, best:{}, done:{}, frq:{}, boss:null, unlockAll:false });
+let P;
+try { P = Object.assign(DEFAULT_PROGRESS(), JSON.parse(localStorage.getItem(SKEY)||"{}")); }
+catch(e){ P = DEFAULT_PROGRESS(); }
+const save = () => localStorage.setItem(SKEY, JSON.stringify(P));
+
+/* ---------- audio ---------- */
+let currentAudio = null;
+function playTerm(v, btn){
+  if(!v.a) return;
+  if(currentAudio){ currentAudio.pause(); currentAudio=null; }
+  const a = new Audio("audio/"+encodeURIComponent(v.a));
+  currentAudio = a;
+  if(btn){ btn.textContent="▮▮"; a.onended = a.onerror = ()=>{ btn.textContent="🔊"; }; }
+  a.play().catch(()=>{ if(btn) btn.textContent="🔊"; });
+}
+function audioBtn(v, cls){
+  if(!v.a) return "";
+  return `<button class="audio-btn ${cls||""}" title="Hear the term" onclick='event.stopPropagation(); playTerm(VOCAB[${VOCAB.indexOf(v)}], this)'>🔊</button>`;
+}
+
+/* ---------- Claude API ---------- */
+const API = { key: sessionStorage.getItem("aphug_key")||"", model: localStorage.getItem("aphug_model")||"claude-sonnet-4-5" };
+function hasKey(){ return API.key.trim().length > 10; }
+async function askClaude(system, userText, {maxTokens=1200, json=false, history=null}={}){
+  if(!hasKey()) throw new Error("NOKEY");
+  const messages = history ? history.slice() : [];
+  if(userText) messages.push({role:"user", content:userText});
+  const res = await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{ "content-type":"application/json", "x-api-key":API.key.trim(),
+      "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" },
+    body: JSON.stringify({ model:API.model, max_tokens:maxTokens, system, messages })
+  });
+  if(!res.ok){ const t = await res.text(); throw new Error("API "+res.status+": "+t.slice(0,300)); }
+  const data = await res.json();
+  let text = (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+  if(json){
+    const m = text.match(/\{[\s\S]*\}/);
+    if(!m) throw new Error("No JSON in response");
+    return JSON.parse(m[0]);
+  }
+  return text;
+}
+function keyBanner(){
+  if(hasKey()) return "";
+  return `<div class="banner warn">🔑 <b>AI features are off.</b> Paste your Claude API key in <a href="#" onclick="go('settings');return false;">Settings</a> to unlock grading, the debate, and generated scenarios. Everything else works without it.</div>`;
+}
+function spinnerHTML(msg){ return `<div class="muted"><span class="spin"></span> ${esc(msg||"Consulting the AI reader…")}</div>`; }
+function selfCheckHTML(pts){
+  return `<details class="small" style="margin-top:8px"><summary>Self-check rubric (no-AI fallback)</summary><ol style="margin:8px 0 0 20px">${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></details>`;
+}
+const GRADER_PERSONA = `You are an experienced AP Human Geography exam reader grading Unit ${U.num} (${U.title}).
+Grade COLDLY and strictly, exactly like a real AP reader: no pity points, no partial credit unless the rubric genuinely supports it, vague answers earn nothing.
+But EXPLAIN warmly and constructively: for every point, say precisely what earned or lost it, quote the student's own words back when useful, and state exactly what a point-earning answer would include.
+Use CED language (learning objectives like ${Object.values(U.TOPICS).map(t=>t.lo).slice(0,2).join(", ")}) when relevant. Never invent rubric points beyond those given.`;
+
+/* ---------- SVG stimuli builders ---------- */
+function svgStim(spec){
+  if(spec.type==="choropleth") return svgChoroplethGrid(spec);
+  if(spec.type==="pyramid") return svgPyramid(spec);
+  if(spec.type==="curve") return svgCurve(spec);
+  if(spec.type==="rings") return svgRings(spec);
+  if(spec.type==="dots") return svgDots(spec);
+  return "";
+}
+const STIM_COLORS = {B:"#2e5a7a", b:"#6d94ad", m:"#e0c368", o:"#c97b3d", R:"#a33b2e", g:"#4a6b3a", G:"#8fbc8f", w:"#f0ead8"};
+function svgChoroplethGrid(s){
+  const cols=s.cols||6, rows=s.rows||3, cells=s.cells;
+  const w=480, h=160, cw=w/cols, ch=h/rows;
+  let body="";
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const key=cells[(r*cols+c)%cells.length];
+    body+=`<rect x="${20+c*cw}" y="${40+r*ch}" width="${cw-3}" height="${ch-3}" rx="3" fill="${STIM_COLORS[key]||key}"/>`;
+    if(s.cellLabels && s.cellLabels[r*cols+c]) body+=`<text x="${20+c*cw+cw/2-1}" y="${40+r*ch+ch/2+4}" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">${s.cellLabels[r*cols+c]}</text>`;
+  }
+  return `<svg viewBox="0 0 520 235" style="width:100%;background:#fdfaf1;border-radius:8px;border:2px solid var(--line)">
+   <text x="20" y="24" font-size="14" font-weight="bold" fill="#2c2318">${esc(s.title)}</text>${body}
+   <text x="20" y="226" font-size="10" fill="#666">${esc(s.caption||"")}</text></svg>`;
+}
+function svgPyramid(s){
+  // s.male / s.female: arrays bottom→top of % (0-10), s.ages labels
+  const n=s.male.length, bh=150/n;
+  let bars="", mid=260;
+  for(let i=0;i<n;i++){
+    const y=190-(i+1)*bh;
+    bars+=`<rect x="${mid-6-s.male[i]*18}" y="${y}" width="${s.male[i]*18}" height="${bh-2}" fill="#2e5a7a"/>`;
+    bars+=`<rect x="${mid+6}" y="${y}" width="${s.female[i]*18}" height="${bh-2}" fill="#a33b2e"/>`;
+    if(s.ages && s.ages[i]) bars+=`<text x="${mid}" y="${y+bh/2+3}" font-size="7.5" fill="#444" text-anchor="middle">${s.ages[i]}</text>`;
+  }
+  return `<svg viewBox="0 0 520 235" style="width:100%;background:#fdfaf1;border-radius:8px;border:2px solid var(--line)">
+   <text x="20" y="24" font-size="14" font-weight="bold" fill="#2c2318">${esc(s.title)}</text>
+   <text x="150" y="40" font-size="10" fill="#2e5a7a" font-weight="bold">◀ MALE %</text>
+   <text x="320" y="40" font-size="10" fill="#a33b2e" font-weight="bold">FEMALE % ▶</text>
+   ${bars}
+   <text x="20" y="226" font-size="10" fill="#666">${esc(s.caption||"")}</text></svg>`;
+}
+function svgCurve(s){
+  // s.series: [{name,color,pts:[[x0-100,y0-100],...]}] plotted in 480x150 area
+  const X=x=>20+x*4.6, Y=y=>190-y*1.5;
+  let body="", ly=36;
+  s.series.forEach(se=>{
+    const d = se.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ");
+    body+=`<path d="${d}" fill="none" stroke="${STIM_COLORS[se.color]||se.color}" stroke-width="2.5"/>`;
+    body+=`<text x="380" y="${ly}" font-size="10" fill="${STIM_COLORS[se.color]||se.color}" font-weight="bold">■ ${esc(se.name)}</text>`; ly+=13;
+  });
+  (s.vlines||[]).forEach(v=>{ body+=`<line x1="${X(v.x)}" y1="45" x2="${X(v.x)}" y2="192" stroke="#c9b98a" stroke-dasharray="4 3"/><text x="${X(v.x)}" y="205" font-size="9" fill="#666" text-anchor="middle">${esc(v.label)}</text>`; });
+  return `<svg viewBox="0 0 520 235" style="width:100%;background:#fdfaf1;border-radius:8px;border:2px solid var(--line)">
+   <text x="20" y="24" font-size="14" font-weight="bold" fill="#2c2318">${esc(s.title)}</text>
+   <line x1="20" y1="192" x2="500" y2="192" stroke="#888"/><line x1="20" y1="45" x2="20" y2="192" stroke="#888"/>
+   ${body}<text x="20" y="226" font-size="10" fill="#666">${esc(s.caption||"")}</text></svg>`;
+}
+function svgRings(s){
+  let body=""; const cx=260, cy=125;
+  for(let i=s.rings.length-1;i>=0;i--){
+    body+=`<circle cx="${cx}" cy="${cy}" r="${(i+1)*22}" fill="${STIM_COLORS[s.rings[i].color]||s.rings[i].color}" stroke="#fdfaf1" stroke-width="2"/>`;
+  }
+  s.rings.forEach((r,i)=>{ body+=`<text x="${cx+15+(i)*22}" y="${cy+4}" font-size="8.5" fill="#20180c" font-weight="bold">${i+1}</text>`; });
+  let ly=50;
+  s.rings.forEach((r,i)=>{ body+=`<text x="390" y="${ly}" font-size="10" fill="#2c2318"><tspan font-weight="bold">${i+1}.</tspan> ${esc(r.label)}</text>`; ly+=14; });
+  return `<svg viewBox="0 0 520 235" style="width:100%;background:#fdfaf1;border-radius:8px;border:2px solid var(--line)">
+   <text x="20" y="24" font-size="14" font-weight="bold" fill="#2c2318">${esc(s.title)}</text>${body}
+   <text x="20" y="226" font-size="10" fill="#666">${esc(s.caption||"")}</text></svg>`;
+}
+function svgDots(s){
+  let dots="";
+  const rng=(seed=>()=> (seed=(seed*9301+49297)%233280)/233280)(42);
+  (s.clusters||[]).forEach(c=>{
+    for(let k=0;k<c.n;k++){ const a=rng()*6.283, d=rng()*c.r;
+      dots+=`<circle cx="${(c.x+Math.cos(a)*d).toFixed(1)}" cy="${(c.y+Math.sin(a)*d*0.6).toFixed(1)}" r="${(rng()*1.3+0.6).toFixed(1)}" fill="#ffe9a8" opacity="${c.br}"/>`; }
+  });
+  return `<svg viewBox="0 0 520 340" style="width:100%;background:#0b1026;border-radius:8px;border:2px solid var(--line)">
+   <path d="M60,60 Q160,25 300,45 Q460,60 470,150 Q485,250 400,300 Q280,330 160,300 Q60,270 55,180 Z" fill="#151b36" stroke="#2a3358"/>
+   ${dots}<text x="12" y="330" fill="#8fa0d0" font-size="11">${esc(s.caption||"")}</text></svg>`;
+}
+
+/* ---------- navigation ---------- */
+const STAGES = [
+ {id:"home",   label:"🛂 Passport"},
+ {id:"videos", label:"🎬 Videos"},
+ {id:"stage1", label:"I · Toolkit"},
+ {id:"stage2", label:"II · Apply"},
+ {id:"stage3", label:"III · Analyze"},
+ {id:"stage4", label:"IV · Extend"},
+ {id:"stage5", label:"V · Boss Battle"},
+ {id:"vocab",  label:"📖 Glossary"},
+ {id:"settings", label:"⚙️"}
+];
+function s1keys(){ return ["blitz","lineup"].concat(U.stage1.sortRounds.map((r,i)=>"sort"+i), ["odd"]); }
+function s2keys(){ return ["scen","class","binary"].concat([0,1,2].map(i=>"sa"+i)); }
+function s3keys(){ return U.stage3.frqs.map(f=>"frq_"+f.id).concat(["datachal"]); }
+function stageMastery(){
+  const f=(keys)=>keys.filter(a=>P.done[a]).length/keys.length;
+  return {s1:f(s1keys()), s2:f(s2keys()), s3:f(s3keys())};
+}
+function stageUnlocked(id){
+  if(P.unlockAll) return true;
+  if(["home","videos","vocab","settings","stage1"].includes(id)) return true;
+  const m = stageMastery();
+  if(id==="stage2") return m.s1 >= .5;
+  if(id==="stage3") return m.s2 >= .5;
+  if(id==="stage4"||id==="stage5") return m.s3 >= .5;
+  return true;
+}
+function renderNav(){
+  const nav = $("#nav"); nav.innerHTML="";
+  STAGES.forEach(s=>{
+    const b = el("button",{}, s.label + (stageUnlocked(s.id)?"":" <span class='lockic'>🔒</span>"));
+    if(s.id===VIEW) b.classList.add("active");
+    if(!stageUnlocked(s.id)) b.classList.add("locked");
+    b.onclick = ()=> go(s.id);
+    nav.appendChild(b);
+  });
+}
+let VIEW = "home";
+function go(id){
+  if(!stageUnlocked(id)){
+    alert("This stage unlocks once you've completed about half of the previous stage's activities. (Or flip 'Unlock everything' in Settings — you're the boss of your own expedition.)");
+    return;
+  }
+  if(typeof blitz!=="undefined" && blitz){ clearInterval(blitz.timer); blitz=null; }
+  if(currentAudio){ currentAudio.pause(); currentAudio=null; }
+  VIEW = id; renderNav();
+  const app = $("#app"); app.innerHTML="";
+  ({home:renderHome, videos:renderVideos, stage1:renderStage1, stage2:renderStage2,
+    stage3:renderStage3, stage4:renderStage4, stage5:renderStage5, vocab:renderGlossary,
+    settings:renderSettings})[id](app);
+  window.scrollTo(0,0);
+}
+function markDone(act){ P.done[act]=true; save(); renderNav(); }
+
+/* ---------- HOME ---------- */
+function topicProgress(tid){
+  const terms = VOCAB.filter(v=>v.topic===tid);
+  const learned = terms.filter(v=>(P.boxes[v.t]||0)>=2).length;
+  return terms.length ? learned/terms.length : 0;
+}
+function renderHome(app){
+  const m = stageMastery();
+  let topicCards = "";
+  for(const tid in TOPICS){
+    const pr = topicProgress(tid);
+    topicCards += `<div class="passport-topic">
+      <div class="stamp ${pr>=0.8?"got":""}">✅</div>
+      <h4>${tid} · ${esc(TOPICS[tid].name)}</h4>
+      <div class="small muted">${TOPICS[tid].lo}</div>
+      <div class="meter"><div style="width:${Math.round(pr*100)}%"></div></div>
+      <div class="small muted">${Math.round(pr*100)}% of vocabulary mastered (flashcard box ≥ 2)</div>
+    </div>`;
+  }
+  const s4pct = P.done.debate&&P.done.sketch?1:(P.done.debate||P.done.sketch?0.5:0);
+  const stageRows = [
+    {n:"Stage I — Build Your Toolkit", dok:"DOK 1", d:U.stage1.blurb, pct:m.s1, id:"stage1", c:1},
+    {n:"Stage II — Use the Tools", dok:"DOK 2", d:U.stage2.blurb, pct:m.s2, id:"stage2", c:2},
+    {n:"Stage III — Think Like a Geographer", dok:"DOK 3", d:U.stage3.blurb, pct:m.s3, id:"stage3", c:3},
+    {n:"Stage IV — "+U.stage4.name, dok:"DOK 4", d:U.stage4.blurb, pct:s4pct, id:"stage4", c:4},
+    {n:"Stage V — Boss Battle", dok:"PPC "+U.num, d:"20 multiple-choice + 1 stimulus FRQ, with a score report by learning objective.", pct:P.boss? P.boss.mc/20 : 0, id:"stage5", c:4}
+  ];
+  app.innerHTML = `
+   <div class="card">
+    <h2>Your Geographer's Passport — Unit ${U.num}</h2>
+    <p>${esc(U.intro)} Start with the <a href="#" onclick="go('videos');return false;">two featured videos</a>, then climb the DOK stages in order — each unlocks at ~50% of the one before (or unlock everything in Settings).</p>
+    <div class="grid3" style="margin-top:12px">${topicCards}</div>
+   </div>
+   <div class="card"><h2>Expedition Stages</h2>
+    ${stageRows.map(s=>`
+      <div class="stagecard ${stageUnlocked(s.id)?"":"locked"}" style="margin-bottom:12px">
+        <div class="row" style="justify-content:space-between">
+          <h3>${esc(s.n)} <span class="tag dok${s.c}">${s.dok}</span></h3>
+          <button class="btn sm ${stageUnlocked(s.id)?"":"ghost"}" onclick="go('${s.id}')">${stageUnlocked(s.id)?"Enter →":"🔒 Locked"}</button>
+        </div>
+        <p class="small muted">${esc(s.d)}</p>
+        <div class="meter"><div style="width:${Math.round(s.pct*100)}%"></div></div>
+      </div>`).join("")}
+   </div>`;
+}
+
+/* ---------- VIDEOS ---------- */
+function renderVideos(app){
+  app.innerHTML = `<div class="card"><h2>Featured Expedition Briefings</h2>
+   <p class="muted">Watch in order — each has a comprehension check drawn straight from the video.</p></div>
+   <div class="vgrid" id="vgrid"></div>`;
+  const grid = $("#vgrid");
+  VIDEOS.forEach((v,vi)=>{
+    const card = el("div",{class:"card"});
+    card.innerHTML = `<h2>${esc(v.title)}</h2><p class="muted small">${esc(v.blurb)}</p>
+      <video controls preload="metadata" src="${encodeURI(v.file)}"></video>
+      <h3>Comprehension check</h3><div id="vq${vi}"></div>`;
+    grid.appendChild(card);
+    renderVideoQuiz(vi);
+  });
+}
+function renderVideoQuiz(vi){
+  const box = $("#vq"+vi); const v = VIDEOS[vi];
+  let idx=0, score=0;
+  const show = ()=>{
+    if(!document.getElementById("vq"+vi)) return;
+    if(idx>=v.quiz.length){
+      box.innerHTML = `<div class="feedback-good"><b>${score}/${v.quiz.length}</b> — ${score===v.quiz.length?"a perfect briefing debrief! 🏅":"review the moments you missed and rewatch if needed."}</div>
+        <button class="btn sm ghost" onclick="renderVideoQuiz(${vi})">Retake</button>`;
+      if(score>=Math.ceil(v.quiz.length*0.7)) markDone("video"+vi);
+      return;
+    }
+    const q = v.quiz[idx];
+    box.innerHTML = `<p><b>Q${idx+1}/${v.quiz.length}.</b> ${esc(q.q)}</p>` +
+      q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("");
+    box.querySelectorAll(".opt").forEach(b=>{
+      b.onclick = ()=>{
+        const i=+b.dataset.i;
+        box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        b.classList.add(i===q.a?"right":"wrong");
+        if(i===q.a) score++;
+        else box.querySelector(`[data-i="${q.a}"]`).classList.add("right");
+        setTimeout(()=>{ idx++; show(); }, 1100);
+      };
+    });
+  };
+  show();
+}
+
+/* ---------- GLOSSARY ---------- */
+function renderGlossary(app){
+  app.innerHTML = `<div class="card"><h2>Unit ${U.num} Glossary — ${VOCAB.length} terms</h2>
+    <div class="row" style="margin-bottom:10px">
+      <select id="gt"><option value="">All topics</option>${Object.keys(TOPICS).map(t=>`<option>${t}</option>`).join("")}</select>
+      <select id="gtier"><option value="">Core + enrichment</option><option value="core">CED-essential only</option><option value="plus">Enrichment only</option></select>
+      <input type="text" id="gq" placeholder="Search terms…" style="flex:1; min-width:160px">
+    </div><div id="glist"></div></div>`;
+  const draw = ()=>{
+    const t=$("#gt").value, tier=$("#gtier").value, q=$("#gq").value.toLowerCase();
+    $("#glist").innerHTML = VOCAB.filter(v=>(!t||v.topic===t)&&(!tier||v.tier===tier)&&(!q||v.t.toLowerCase().includes(q)))
+      .map(v=>`<div style="padding:10px 0; border-bottom:1px dashed var(--line)">
+        <div class="row" style="gap:8px">${audioBtn(v,"sm")}<b>${esc(v.t)}</b>
+          <span class="tag ${v.tier==="core"?"core":""}">${v.tier==="core"?"CED":"enrichment"}</span>
+          <span class="tag">${v.topic}</span>${v.a?"":"<span class='tag'>no audio</span>"}
+          <span class="tag">box ${P.boxes[v.t]||0}/3</span></div>
+        <div class="small" style="margin-top:4px">${esc(v.d)}</div></div>`).join("") || "<p class='muted'>No matches.</p>";
+  };
+  ["gt","gtier","gq"].forEach(id=>$("#"+id).oninput=draw);
+  draw();
+}
+
+/* ---------- SETTINGS ---------- */
+function renderSettings(app){
+  app.innerHTML = `<div class="card"><h2>Settings</h2>
+    <h3>🔑 Claude API key</h3>
+    <p class="small muted">Powers grading, the debate, and generated scenarios. Held only in this browser session and sent only to api.anthropic.com. Closing the browser forgets it. (Shared across the unit sites on this domain.)</p>
+    <div class="row"><input type="password" id="skey" placeholder="sk-ant-…" style="flex:1; min-width:240px" value="${esc(API.key)}">
+    <button class="btn" id="savekey">Save</button><button class="btn ghost" id="testkey">Test connection</button></div>
+    <div id="keymsg" class="small" style="margin-top:8px"></div>
+    <h3 style="margin-top:18px">Model</h3>
+    <input type="text" id="smodel" value="${esc(API.model)}" style="width:280px">
+    <p class="small muted">Default <code>claude-sonnet-4-5</code> is a good grader.</p>
+    <h3 style="margin-top:18px">Progression</h3>
+    <label class="small"><input type="checkbox" id="sunlock" ${P.unlockAll?"checked":""}> Unlock every stage (skip mastery gates)</label>
+    <h3 style="margin-top:18px">Danger zone</h3>
+    <button class="btn red sm" id="sreset">Reset all progress</button>
+  </div>`;
+  $("#savekey").onclick = ()=>{
+    API.key = $("#skey").value.trim(); sessionStorage.setItem("aphug_key", API.key);
+    API.model = $("#smodel").value.trim()||"claude-sonnet-4-5"; localStorage.setItem("aphug_model", API.model);
+    $("#keymsg").innerHTML = "✅ Saved for this session.";
+  };
+  $("#testkey").onclick = async ()=>{
+    API.key = $("#skey").value.trim(); sessionStorage.setItem("aphug_key", API.key);
+    API.model = $("#smodel").value.trim()||"claude-sonnet-4-5"; localStorage.setItem("aphug_model", API.model);
+    $("#keymsg").innerHTML = spinnerHTML("Pinging Claude…");
+    try{ const r = await askClaude("Reply with exactly: READY", "ping", {maxTokens:10});
+      $("#keymsg").innerHTML = r.includes("READY") ? "✅ Connected — the AI reader is at their desk." : "⚠️ Connected, unexpected reply: "+esc(r);
+    }catch(e){ $("#keymsg").innerHTML = "❌ "+esc(e.message); }
+  };
+  $("#sunlock").onchange = e=>{ P.unlockAll = e.target.checked; save(); renderNav(); };
+  $("#sreset").onclick = ()=>{ if(confirm("Erase all passport progress, scores, and flashcard boxes?")){ P = DEFAULT_PROGRESS(); save(); go("home"); } };
+}
+
+/* ================= STAGE 1 ================= */
+function renderStage1(app){
+  app.innerHTML = `<div class="card"><h2>Stage I · Build Your Toolkit <span class="tag dok1">DOK 1</span></h2>
+   <p class="small muted">Learning target: <i>${esc(U.stage1.target)}</i> Success = <b>answer correctly</b>. Your audio recordings power the listening games — press 🔊 anywhere.</p>
+   <div class="row">
+     <button class="btn" onclick="s1tab('fc')">🎧 Audio Flashcards</button>
+     <button class="btn" onclick="s1tab('blitz')">⚡ Vocab Blitz</button>
+     <button class="btn" onclick="s1tab('lineup')">${U.stage1.lineup.icon} ${esc(U.stage1.lineup.title)}</button>
+     <button class="btn" onclick="s1tab('sort')">🗃️ Sort the Toolbox</button>
+     <button class="btn" onclick="s1tab('odd')">🕵️ Odd One Out</button>
+   </div></div><div id="s1box"></div>`;
+  s1tab("fc");
+}
+function s1tab(which){
+  const box = $("#s1box"); box.innerHTML="";
+  ({fc:renderFlashcards, blitz:renderBlitz, lineup:renderLineup, sort:renderSortGame, odd:renderOddGame})[which](box);
+}
+/* flashcards */
+let fcDeck=[], fcIdx=0;
+function buildDeck(filter){
+  let terms = VOCAB.filter(v=>!filter||v.topic===filter);
+  return shuffle(terms).sort((a,b)=>(P.boxes[a.t]||0)-(P.boxes[b.t]||0));
+}
+function renderFlashcards(box){
+  box.innerHTML = `<div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h3>🎧 Audio Flashcards <span class="muted small">— hear it, recall it, rate yourself (Leitner boxes 0→3)</span></h3>
+      <select id="fcf"><option value="">All topics</option>${Object.keys(TOPICS).map(t=>`<option value="${t}">${t} ${TOPICS[t].name}</option>`).join("")}</select>
+    </div><div id="fcarea"></div></div>`;
+  $("#fcf").onchange = ()=>{ fcDeck=buildDeck($("#fcf").value); fcIdx=0; drawCard(); };
+  fcDeck = buildDeck(""); fcIdx=0; drawCard();
+}
+function drawCard(){
+  const area = $("#fcarea"); if(!area) return;
+  if(!fcDeck.length){ area.innerHTML="<p class='muted'>No cards in this filter.</p>"; return; }
+  const v = fcDeck[fcIdx % fcDeck.length];
+  const bx = P.boxes[v.t]||0;
+  area.innerHTML = `
+   <p class="small muted" style="text-align:center">Card ${fcIdx%fcDeck.length+1} of ${fcDeck.length} · box ${bx}/3 · ${v.a?"tap 🔊 then recall the definition":"(no audio — read the term)"}</p>
+   <div class="fcard" id="fcard"><div class="fcard-inner">
+     <div class="fface front"><div class="term">${esc(v.t)}</div>${v.a?audioBtn(v):""}<div class="muted small">tap card to flip</div></div>
+     <div class="fface back"><div class="def">${esc(v.d)}</div><span class="tag ${v.tier==="core"?"core":""}">${v.tier==="core"?"CED-essential":"enrichment"} · ${v.topic}</span></div>
+   </div></div>
+   <div class="row" style="justify-content:center; margin-top:14px">
+     <button class="btn red sm" onclick="rateCard(0)">Again (box 0)</button>
+     <button class="btn sm" style="background:var(--warn)" onclick="rateCard(1)">Hard</button>
+     <button class="btn green sm" onclick="rateCard(2)">Got it</button>
+     <button class="btn gold sm" onclick="rateCard(3)">Easy (box 3)</button>
+   </div>`;
+  $("#fcard").onclick = ()=> $("#fcard").classList.toggle("flipped");
+  if(v.a) setTimeout(()=>playTerm(v), 250);
+}
+function rateCard(r){
+  const v = fcDeck[fcIdx % fcDeck.length];
+  const bx = P.boxes[v.t]||0;
+  P.boxes[v.t] = r===0?0 : r===1? Math.max(0,bx) : r===2? Math.min(3,bx+1) : 3;
+  save(); fcIdx++; drawCard();
+}
+/* blitz */
+let blitz = null;
+function renderBlitz(box){
+  box.innerHTML = `<div class="card"><h3>⚡ Vocab Blitz — 60 seconds</h3>
+   <p class="small muted">Your voice says the term → smash the right definition. Streaks multiply points (max ×4).</p>
+   <div class="row"><label class="small"><input type="checkbox" id="bz-core" checked> CED-essential terms only</label></div>
+   <div id="bzarea" style="margin-top:10px"><button class="btn gold" onclick="startBlitz()">Start round ▶</button>
+   ${P.best.blitz?`<p class="small muted" style="margin-top:8px">Personal best: <b>${P.best.blitz.score}</b> pts</p>`:""}</div></div>`;
+}
+function startBlitz(){
+  const pool = VOCAB.filter(v=>$("#bz-core").checked ? v.tier==="core" : true);
+  blitz = {t:60, score:0, streak:0, n:0, pool:shuffle(pool), timer:null};
+  blitz.timer = setInterval(()=>{ if(!$("#bzarea")){ clearInterval(blitz.timer); blitz=null; return; }
+    blitz.t--; const hud=$("#bz-t"); if(hud) hud.textContent=blitz.t+"s";
+    if(blitz.t<=0) endBlitz(); }, 1000);
+  nextBlitzQ();
+}
+function nextBlitzQ(){
+  if(!blitz) return;
+  if(!$("#bzarea")){ clearInterval(blitz.timer); blitz=null; return; }
+  const v = blitz.pool[blitz.n % blitz.pool.length]; blitz.n++;
+  const wrong = shuffle(VOCAB.filter(x=>x.t!==v.t)).slice(0,3);
+  const opts = shuffle([{d:v.d, ok:true}, ...wrong.map(w=>({d:w.d, ok:false}))]);
+  $("#bzarea").innerHTML = `
+   <div class="blitz-hud"><span>⏱ <b id="bz-t">${blitz.t}s</b></span><span>🔥 streak <b>${blitz.streak}</b> (×${Math.min(4,1+Math.floor(blitz.streak/3))})</span><span>⭐ <b>${blitz.score}</b></span></div>
+   <div class="row" style="justify-content:center; margin-bottom:8px">
+     ${v.a?`<button class="audio-btn" onclick='playTerm(VOCAB[${VOCAB.indexOf(v)}], this)'>🔊</button><span class="muted small">listen…</span>`:`<b style="font-size:1.2rem">${esc(v.t)}</b>`}
+   </div>
+   ${opts.map((o,i)=>`<button class="opt" data-ok="${o.ok}">${esc(o.d)}</button>`).join("")}`;
+  if(v.a) playTerm(v);
+  document.querySelectorAll("#bzarea .opt").forEach(b=>{
+    b.onclick = ()=>{
+      const ok = b.dataset.ok==="true";
+      document.querySelectorAll("#bzarea .opt").forEach(x=>x.disabled=true);
+      b.classList.add(ok?"right":"wrong");
+      if(ok){ blitz.streak++; blitz.score += 10*Math.min(4,1+Math.floor((blitz.streak-1)/3)); }
+      else blitz.streak=0;
+      setTimeout(nextBlitzQ, ok?350:900);
+    };
+  });
+}
+function endBlitz(){
+  clearInterval(blitz.timer);
+  if(!$("#bzarea")){ blitz=null; return; }
+  const s = blitz.score;
+  const prev = P.best.blitz?P.best.blitz.score:0;
+  if(s>prev) P.best.blitz={score:s};
+  if(s>=150) markDone("blitz"); else save();
+  $("#bzarea").innerHTML = `<div class="bigscore">${s} pts</div>
+   <p style="text-align:center" class="muted">${s>prev?"🏅 New personal best!":"Best: "+Math.max(s,prev)+" pts"} ${s>=150?"— Blitz mastery stamped ✅":"— score 150+ to stamp this activity"}</p>
+   <div class="row" style="justify-content:center"><button class="btn gold" onclick="startBlitz()">Again ▶</button></div>`;
+  blitz=null;
+}
+/* lineup (match game) */
+let lup=null;
+function renderLineup(box){
+  const L = U.stage1.lineup;
+  lup = {sel:null, matched:{}, wrongs:0};
+  const chips = shuffle(L.items.map(p=>p.p));
+  const slots = shuffle(L.items.map((p,i)=>i));
+  box.innerHTML = `<div class="card"><h3>${L.icon} ${esc(L.title)}</h3>
+   <p class="small muted">${esc(L.intro)}</p>
+   <div id="pchips">${chips.map(c=>`<span class="chip" data-p="${esc(c)}" onclick="lupPick(this)">${esc(c)}</span>`).join("")}</div>
+   <div class="grid2" style="margin-top:10px">
+    ${slots.map(i=>`<div class="bin" data-i="${i}" onclick="lupDrop(this)"><h4>${esc(L.items[i].props)}</h4>${L.items[i].use?`<div class="small muted" style="text-align:center">${esc(L.items[i].use)}</div>`:""}<div class="placedbox"></div></div>`).join("")}
+   </div><div id="lupmsg" style="margin-top:10px"></div></div>`;
+}
+function lupPick(chip){
+  if(chip.classList.contains("done")) return;
+  document.querySelectorAll("#pchips .chip").forEach(c=>c.classList.remove("sel"));
+  chip.classList.add("sel"); lup.sel = chip;
+}
+function lupDrop(bin){
+  if(!lup.sel) return;
+  const L = U.stage1.lineup;
+  const name = lup.sel.dataset.p, i = +bin.dataset.i;
+  const ok = L.items[i].p === name;
+  const span = el("span",{class:"placed "+(ok?"ok":"no")}, esc(name));
+  bin.querySelector(".placedbox").appendChild(span);
+  if(ok){ lup.sel.classList.add("done"); lup.sel.classList.remove("sel"); lup.matched[name]=1; }
+  else { lup.wrongs++; setTimeout(()=>span.remove(), 900); lup.sel.classList.remove("sel"); }
+  lup.sel=null;
+  if(Object.keys(lup.matched).length===L.items.length){
+    $("#lupmsg").innerHTML = `<div class="feedback-good">All matched with ${lup.wrongs} miss${lup.wrongs===1?"":"es"}. ${lup.wrongs<=1?"Mastery stamped ✅":"Replay for a clean run (≤1 miss) to stamp it."}</div><button class="btn sm ghost" onclick="s1tab('lineup')">Replay</button>`;
+    if(lup.wrongs<=1) markDone("lineup");
+  }
+}
+/* sort */
+let sortState=null;
+function renderSortGame(box){
+  box.innerHTML = `<div class="card"><h3>🗃️ Sort the Toolbox</h3>
+   <p class="small muted">Classification rounds. Tap an item, then its bin.</p>
+   <div class="row">${U.stage1.sortRounds.map((r,i)=>`<button class="btn sm ${P.done["sort"+i]?"green":""}" onclick="startSort(${i})">${P.done["sort"+i]?"✅ ":""}${esc(r.title)}</button>`).join("")}</div>
+   <div id="sortarea" style="margin-top:12px"></div></div>`;
+}
+function startSort(ri){
+  const r = U.stage1.sortRounds[ri];
+  sortState = {ri, sel:null, left:r.items.length, wrongs:0};
+  $("#sortarea").innerHTML = `
+   <h4 style="margin-bottom:6px">${esc(r.title)}</h4>
+   <div id="sortchips">${shuffle(r.items.map((it,i)=>i)).map(i=>`<span class="chip" data-i="${i}" onclick="sortPick(this)">${esc(r.items[i][0])}</span>`).join("")}</div>
+   <div class="grid3" style="margin-top:10px">${r.bins.map((b,bi)=>`<div class="bin" data-b="${bi}" onclick="sortDrop(this)"><h4>${esc(b)}</h4><div class="placedbox"></div></div>`).join("")}</div>
+   <div id="sortmsg" style="margin-top:10px"></div>`;
+}
+function sortPick(chip){ if(chip.classList.contains("done"))return;
+  document.querySelectorAll("#sortchips .chip").forEach(c=>c.classList.remove("sel"));
+  chip.classList.add("sel"); sortState.sel=chip; }
+function sortDrop(bin){
+  if(!sortState.sel) return;
+  const r = U.stage1.sortRounds[sortState.ri];
+  const i = +sortState.sel.dataset.i, bi = +bin.dataset.b;
+  const ok = r.items[i][1]===bi;
+  const span = el("span",{class:"placed "+(ok?"ok":"no")}, esc(r.items[i][0]));
+  bin.querySelector(".placedbox").appendChild(span);
+  if(ok){ sortState.sel.classList.add("done"); sortState.left--; }
+  else { sortState.wrongs++; setTimeout(()=>span.remove(),900); }
+  sortState.sel.classList.remove("sel"); sortState.sel=null;
+  if(sortState.left===0){
+    const clean = sortState.wrongs<=1;
+    $("#sortmsg").innerHTML = `<div class="${clean?"feedback-good":"feedback-bad"}">Round complete — ${sortState.wrongs} misclassification${sortState.wrongs===1?"":"s"}. ${clean?"Stamped ✅":"One miss allowed for the stamp — run it back!"}</div>`;
+    if(clean){ markDone("sort"+sortState.ri); }
+  }
+}
+/* odd one out */
+function renderOddGame(box){
+  const SETS = U.stage1.oddSets;
+  let order = shuffle(SETS.map((s,i)=>i)); let idx=0, score=0;
+  box.innerHTML = `<div class="card"><h3>🕵️ Odd One Out</h3><p class="small muted">One term doesn't belong. ${SETS.length} rounds.</p><div id="oddarea"></div></div>`;
+  const show = ()=>{
+    if(!$("#oddarea")) return;
+    if(idx>=order.length){
+      const ok = score>=SETS.length-2;
+      $("#oddarea").innerHTML = `<div class="bigscore">${score}/${SETS.length}</div>
+        <p style="text-align:center" class="muted">${ok?"Sharp eye — stamped ✅":"Get within 2 of perfect to stamp it."}</p>
+        <div class="row" style="justify-content:center"><button class="btn gold" onclick="s1tab('odd')">Again ▶</button></div>`;
+      if(ok) markDone("odd");
+      return;
+    }
+    const s = SETS[order[idx]];
+    $("#oddarea").innerHTML = `<p class="small muted">Round ${idx+1}/${order.length} · score ${score}</p>` +
+      s.items.map((it,i)=>`<button class="opt" data-i="${i}">${esc(it)}</button>`).join("") + `<div id="oddwhy"></div>`;
+    document.querySelectorAll("#oddarea .opt").forEach(b=>{
+      b.onclick=()=>{
+        const i=+b.dataset.i;
+        document.querySelectorAll("#oddarea .opt").forEach(x=>x.disabled=true);
+        b.classList.add(i===s.odd?"right":"wrong");
+        if(i!==s.odd) document.querySelector(`#oddarea [data-i="${s.odd}"]`).classList.add("right");
+        else score++;
+        $("#oddwhy").innerHTML = `<div class="${i===s.odd?"feedback-good":"feedback-bad"}">${esc(s.why)}</div>`;
+        setTimeout(()=>{idx++; show();}, 2100);
+      };
+    });
+  };
+  show();
+}
+
+/* ================= STAGE 2 ================= */
+function renderStage2(app){
+  app.innerHTML = `<div class="card"><h2>Stage II · Use the Tools <span class="tag dok2">DOK 2</span></h2>
+   <p class="small muted">Learning target: <i>${esc(U.stage2.target)}</i> Success = <b>establish and explain with examples</b>.</p>
+   ${keyBanner()}
+   <div class="row">
+     <button class="btn" onclick="s2tab('scen')">${U.stage2.scenarios.icon} ${esc(U.stage2.scenarios.title)}</button>
+     <button class="btn" onclick="s2tab('class')">${U.stage2.classifier.icon} ${esc(U.stage2.classifier.title)}</button>
+     <button class="btn" onclick="s2tab('binary')">${U.stage2.binary.icon} ${esc(U.stage2.binary.title)}</button>
+     <button class="btn" onclick="s2tab('sa')">✍️ Short Answers (AI-graded)</button>
+   </div></div><div id="s2box"></div>`;
+  s2tab("scen");
+}
+function s2tab(w){ const b=$("#s2box"); b.innerHTML=""; ({scen:renderScen, class:renderClassifier, binary:renderBinary, sa:renderDok2SA})[w](b); }
+/* scenarios */
+function renderScen(box){
+  const S = U.stage2.scenarios;
+  let order=shuffle(S.bank.map((s,i)=>i)), idx=0, score=0;
+  box.innerHTML=`<div class="card"><h3>${S.icon} ${esc(S.title)}</h3><p class="small muted">${esc(S.intro)}</p><div id="scarea2"></div></div>`;
+  const show=()=>{
+    if(!$("#scarea2")) return;
+    if(idx>=order.length){
+      const ok=score>=S.bank.length-1;
+      $("#scarea2").innerHTML=`<div class="bigscore">${score}/${S.bank.length}</div><p class="muted" style="text-align:center">${ok?"Certified — stamped ✅":"Within 1 of perfect stamps it."}</p>
+       <div class="row" style="justify-content:center"><button class="btn gold" onclick="s2tab('scen')">Replay</button>
+       <button class="btn ghost" onclick="aiScenario()">✨ Generate a fresh scenario with Claude</button></div><div id="aiscen" style="margin-top:12px"></div>`;
+      if(ok) markDone("scen");
+      return;
+    }
+    const s=S.bank[order[idx]];
+    $("#scarea2").innerHTML=`<p class="small muted">Scenario ${idx+1}/${order.length} · ${score} correct</p><p><b>${esc(s.sc)}</b></p>`+
+      s.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")+`<div id="scwhy2"></div>`;
+    document.querySelectorAll("#scarea2 .opt").forEach(b=>{
+      b.onclick=()=>{ const i=+b.dataset.i;
+        document.querySelectorAll("#scarea2 .opt").forEach(x=>x.disabled=true);
+        b.classList.add(i===s.ans?"right":"wrong");
+        if(i!==s.ans) document.querySelector(`#scarea2 [data-i="${s.ans}"]`).classList.add("right"); else score++;
+        $("#scwhy2").innerHTML=`<div class="${i===s.ans?"feedback-good":"feedback-bad"}">${esc(s.why)}</div>`;
+        setTimeout(()=>{idx++;show();},2300); };
+    });
+  };
+  show();
+}
+async function aiScenario(){
+  const box=$("#aiscen");
+  if(!hasKey()){ box.innerHTML=keyBanner(); return; }
+  box.innerHTML=spinnerHTML("Claude is inventing a scenario…");
+  try{
+    const j=await askClaude(
+      `You create AP Human Geography Unit ${U.num} practice. Reply ONLY with JSON.`,
+      U.stage2.scenarios.aiPrompt + ` JSON: {"sc":"scenario text","opts":["choice1","choice2","choice3","choice4"],"ans":0-3,"why":"1-2 sentence explanation"}. Exactly one clearly best answer.`,
+      {json:true, maxTokens:500});
+    box.innerHTML=`<div class="card"><p><b>${esc(j.sc)}</b></p>`+
+      j.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")+`<div id="aiwhy"></div>
+      <button class="btn sm ghost" style="margin-top:8px" onclick="aiScenario()">Another one ✨</button></div>`;
+    box.querySelectorAll(".opt").forEach(b=>{
+      b.onclick=()=>{ const i=+b.dataset.i;
+        box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        b.classList.add(i===j.ans?"right":"wrong");
+        if(i!==j.ans) box.querySelector(`[data-i="${j.ans}"]`).classList.add("right");
+        $("#aiwhy").innerHTML=`<div class="${i===j.ans?"feedback-good":"feedback-bad"}">${esc(j.why)}</div>`; };
+    });
+  }catch(e){ box.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+}
+/* classifier */
+function renderClassifier(box){
+  const C = U.stage2.classifier;
+  let order=shuffle(C.bank.map((s,i)=>i)), idx=0, score=0;
+  box.innerHTML=`<div class="card"><h3>${C.icon} ${esc(C.title)}</h3><p class="small muted">${esc(C.intro)}</p><div id="rcarea"></div></div>`;
+  const show=()=>{
+    if(!$("#rcarea")) return;
+    if(idx>=order.length){
+      const ok=score>=C.bank.length-2;
+      $("#rcarea").innerHTML=`<div class="bigscore">${score}/${C.bank.length}</div><p class="muted" style="text-align:center">${ok?"Stamped ✅":"Within 2 of perfect stamps it."}</p>
+        <div class="row" style="justify-content:center"><button class="btn gold" onclick="s2tab('class')">Replay</button>
+        <button class="btn ghost" onclick="aiClassifier()">✨ Claude, serve a new one</button></div><div id="airc" style="margin-top:12px"></div>`;
+      if(ok) markDone("class");
+      return;
+    }
+    const s=C.bank[order[idx]];
+    $("#rcarea").innerHTML=`<p class="small muted">${idx+1}/${order.length} · ${score} correct</p><p style="font-size:1.15rem"><b>${esc(s.r)}</b></p>`+
+      C.labels.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")+`<div id="rcwhy"></div>`;
+    document.querySelectorAll("#rcarea .opt").forEach(b=>{
+      b.onclick=()=>{ const i=+b.dataset.i;
+        document.querySelectorAll("#rcarea .opt").forEach(x=>x.disabled=true);
+        b.classList.add(i===s.a?"right":"wrong");
+        if(i!==s.a) document.querySelector(`#rcarea [data-i="${s.a}"]`).classList.add("right"); else score++;
+        $("#rcwhy").innerHTML=`<div class="${i===s.a?"feedback-good":"feedback-bad"}">${esc(s.why)}</div>`;
+        setTimeout(()=>{idx++;show();},2200); };
+    });
+  };
+  show();
+}
+async function aiClassifier(){
+  const box=$("#airc"); const C=U.stage2.classifier;
+  if(!hasKey()){ box.innerHTML=keyBanner(); return; }
+  box.innerHTML=spinnerHTML("Scouting…");
+  try{
+    const j=await askClaude(`You create AP Human Geography Unit ${U.num} practice. Reply ONLY with JSON.`,
+      C.aiPrompt + ` Answer index maps to: ${C.labels.map((l,i)=>i+"="+l).join(", ")}. JSON: {"r":"item","a":0-${C.labels.length-1},"why":"1-2 sentences"}`,
+      {json:true, maxTokens:300});
+    box.innerHTML=`<div class="card"><p style="font-size:1.1rem"><b>${esc(j.r)}</b></p>`+
+      C.labels.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")+`<div id="aircwhy"></div>
+      <button class="btn sm ghost" style="margin-top:8px" onclick="aiClassifier()">Another ✨</button></div>`;
+    box.querySelectorAll(".opt").forEach(b=>{ b.onclick=()=>{ const i=+b.dataset.i;
+      box.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      b.classList.add(i===j.a?"right":"wrong");
+      if(i!==j.a) box.querySelector(`[data-i="${j.a}"]`).classList.add("right");
+      $("#aircwhy").innerHTML=`<div class="${i===j.a?"feedback-good":"feedback-bad"}">${esc(j.why)}</div>`; };});
+  }catch(e){ box.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+}
+/* binary/ternary quick-call */
+function renderBinary(box){
+  const B = U.stage2.binary;
+  let order=shuffle(B.bank.map((s,i)=>i)), idx=0, score=0;
+  box.innerHTML=`<div class="card"><h3>${B.icon} ${esc(B.title)}</h3><p class="small muted">${esc(B.intro)}</p><div id="ssarea"></div></div>`;
+  const show=()=>{
+    if(!$("#ssarea")) return;
+    if(idx>=order.length){
+      const ok=score>=B.bank.length-1;
+      $("#ssarea").innerHTML=`<div class="bigscore">${score}/${B.bank.length}</div><p class="muted" style="text-align:center">${ok?"Stamped ✅":"Within 1 of perfect stamps it."}</p><div class="row" style="justify-content:center"><button class="btn gold" onclick="s2tab('binary')">Replay</button></div>`;
+      if(ok) markDone("binary");
+      return;
+    }
+    const s=B.bank[order[idx]];
+    $("#ssarea").innerHTML=`<p class="small muted">${idx+1}/${order.length} · ${score} correct</p><p><b>${esc(s.ev)}</b></p>${s.q?`<p class="muted small">${esc(s.q)}</p>`:""}`+
+      B.choices.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")+`<div id="sswhy"></div>`;
+    document.querySelectorAll("#ssarea .opt").forEach(b=>{
+      b.onclick=()=>{ const i=+b.dataset.i;
+        document.querySelectorAll("#ssarea .opt").forEach(x=>x.disabled=true);
+        b.classList.add(i===s.a?"right":"wrong");
+        if(i!==s.a) document.querySelector(`#ssarea [data-i="${s.a}"]`).classList.add("right"); else score++;
+        $("#sswhy").innerHTML=`<div class="${i===s.a?"feedback-good":"feedback-bad"}">${esc(s.why)}</div>`;
+        setTimeout(()=>{idx++;show();},2300); };
+    });
+  };
+  show();
+}
+/* DOK2 short answers */
+function renderDok2SA(box){
+  box.innerHTML=`<div class="card"><h3>✍️ Short Answers <span class="tag dok2">DOK 2</span></h3>
+   <p class="small muted">2–4 sentences each. Claude grades cold against the rubric points, explains warmly, then lets you revise.</p>
+   ${U.stage2.sa.map((s,i)=>`<div style="border-top:1px dashed var(--line); padding:14px 0" id="sawrap${i}">
+     <p><b>Q${i+1}.</b> ${esc(s.q)} <span class="tag">${s.lo}</span> ${P.done["sa"+i]?"<span class='tag core'>✅ passed</span>":""}</p>
+     <textarea id="sa${i}" placeholder="Your answer…"></textarea>
+     <div class="row" style="margin-top:6px"><button class="btn sm" onclick="gradeSA(${i}, false)">Submit for grading</button></div>
+     <div id="safb${i}"></div></div>`).join("")}</div>`;
+}
+async function gradeSA(i, isRevision){
+  const s=U.stage2.sa[i], ans=$("#sa"+i).value.trim(), fb=$("#safb"+i);
+  if(!ans){ fb.innerHTML=`<div class="feedback-bad">Write an answer first.</div>`; return; }
+  if(!hasKey()){ fb.innerHTML=keyBanner()+selfCheckHTML(s.pts); return; }
+  fb.innerHTML=spinnerHTML("The cold reader is grading…");
+  try{
+    const j=await askClaude(GRADER_PERSONA,
+`Question (${s.lo}): ${s.q}
+
+Rubric — award 1 point per element, only if genuinely present:
+${s.pts.map((p,k)=>(k+1)+". "+p).join("\n")}
+
+Student answer${isRevision?" (REVISION after your earlier feedback)":""}:
+"""${ans}"""
+
+Reply ONLY with JSON:
+{"points":[{"n":1,"earned":true|false,"reason":"quote their words; say exactly why earned/not"},...],
+ "praise":"1-2 warm sentences on what they did well",
+ "fix":"if any point missed: precisely what to add or change; else empty string"}`,
+      {json:true, maxTokens:900});
+    const earned=j.points.filter(p=>p.earned).length, total=s.pts.length;
+    fb.innerHTML = `<div style="margin-top:10px">
+      ${j.points.map(p=>`<div class="gr-row"><div class="gr-ic">${p.earned?"✅":"❌"}</div><div class="gr-pt">Point ${p.n}</div><div class="small">${esc(p.reason)}</div></div>`).join("")}
+      <div class="feedback-good"><b>${earned}/${total}.</b> ${esc(j.praise)}</div>
+      ${earned<total?`<div class="feedback-bad"><b>To earn the rest:</b> ${esc(j.fix)}</div>
+        <button class="btn sm gold" onclick="gradeSA(${i}, true)">Revise & resubmit ↺</button>`:""}
+    </div>`;
+    if(earned===total){ markDone("sa"+i); fb.innerHTML += `<div class="confetti">🎉 Full credit — stamped!</div>`; }
+  }catch(e){ fb.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`+selfCheckHTML(s.pts); }
+}
+
+/* ================= STAGE 3 ================= */
+function renderStage3(app){
+  app.innerHTML=`<div class="card"><h2>Stage III · Think Like a Geographer <span class="tag dok3">DOK 3</span></h2>
+   <p class="small muted">Learning target: <i>${esc(U.stage3.target)}</i> Success = <b>examine and explain with evidence</b>.</p>
+   ${keyBanner()}
+   <div class="row">
+    ${U.stage3.frqs.map((f,i)=>`<button class="btn" onclick="s3tab('frq${i}')">${f.icon} ${esc(f.title)}</button>`).join("")}
+    <button class="btn" onclick="s3tab('datachal')">${U.stage3.dataChallenge.icon} ${esc(U.stage3.dataChallenge.title)}</button>
+   </div></div><div id="s3box"></div>`;
+  s3tab("frq0");
+}
+function s3tab(w){ const b=$("#s3box"); b.innerHTML="";
+  if(w==="datachal") return renderDataChallenge(b);
+  renderFRQ(b, +w.replace("frq","")); }
+function renderFRQ(box, fi){
+  const f=U.stage3.frqs[fi];
+  if(!P.frq[f.id]) P.frq[f.id]={earned:{}};
+  const st=P.frq[f.id];
+  box.innerHTML=`<div class="card"><h3>${esc(f.title)} <span class="tag dok3">${f.parts.length}-point rubric</span></h3>
+   <p class="small muted">${esc(f.intro)}</p>
+   ${svgStim(f.stim)}
+   <div class="scorebar" id="frqbar">${f.parts.map(p=>`<div class="pt ${st.earned[p.k]?"won":""}" id="pt${f.id}${p.k}">${p.k}</div>`).join("")}</div>
+   ${f.parts.map(p=>`<div style="border-top:1px dashed var(--line); padding:12px 0">
+     <p><b>${p.k}.</b> ${esc(p.q)} ${st.earned[p.k]?"<span class='tag core'>✅ earned</span>":""}</p>
+     <textarea id="frq_${f.id}_${p.k}" placeholder="Answer part ${p.k}…"></textarea>
+   </div>`).join("")}
+   <div class="row"><button class="btn gold" onclick="gradeFRQ(${fi}, false)">Submit to the AP reader</button></div>
+   <div id="frqfb_${f.id}"></div></div>`;
+}
+async function gradeFRQ(fi, isRevision){
+  const f=U.stage3.frqs[fi], st=P.frq[f.id], fb=$("#frqfb_"+f.id);
+  const answers={};
+  let any=false;
+  f.parts.forEach(p=>{ const t=$(`#frq_${f.id}_${p.k}`).value.trim(); if(t && !st.earned[p.k]){ answers[p.k]=t; any=true; } });
+  if(!any){ fb.innerHTML=`<div class="feedback-bad">Nothing new to grade — answer at least one unearned part.</div>`; return; }
+  if(!hasKey()){ fb.innerHTML=keyBanner()+`<details class="small"><summary>Self-check rubric</summary><ol>${f.parts.map(p=>`<li><b>${p.k}:</b> ${esc(p.pt)}</li>`).join("")}</ol></details>`; return; }
+  fb.innerHTML=spinnerHTML("The reader has your booklet…");
+  try{
+    const j=await askClaude(GRADER_PERSONA,
+`Stimulus context: ${f.intro} ${f.stimDesc||""}
+
+FRQ parts and rubric (1 point each):
+${f.parts.filter(p=>answers[p.k]).map(p=>`Part ${p.k}: ${p.q}\nRubric: ${p.pt}`).join("\n\n")}
+
+Student answers${isRevision?" (REVISIONS of previously missed parts)":""}:
+${Object.entries(answers).map(([k,v])=>`Part ${k}: """${v}"""`).join("\n")}
+
+Reply ONLY with JSON:
+{"parts":[{"k":"A","earned":true|false,"reason":"cold verdict, warm explanation — quote their words, state exactly what earns the point"}...],
+ "overall":"2-3 warm sentences: strongest habit shown + the single most important upgrade"}`,
+      {json:true, maxTokens:1600});
+    j.parts.forEach(p=>{ if(p.earned && !st.earned[p.k]){ st.earned[p.k]=true; const dot=$(`#pt${f.id}${p.k}`); if(dot) dot.classList.add("won"); }
+      else if(!p.earned){ const dot=$(`#pt${f.id}${p.k}`); if(dot){ dot.classList.add("lost"); setTimeout(()=>dot&&dot.classList.remove("lost"),2500); } } });
+    save();
+    const total=Object.keys(st.earned).length;
+    fb.innerHTML = j.parts.map(p=>`<div class="gr-row"><div class="gr-ic">${p.earned?"✅":"❌"}</div><div class="gr-pt">Part ${p.k}</div><div class="small">${esc(p.reason)}</div></div>`).join("")
+      + `<div class="feedback-good"><b>Score so far: ${total}/${f.parts.length}.</b> ${esc(j.overall)}</div>`
+      + (total<f.parts.length?`<div class="banner info">Revise the ❌ parts above and resubmit — the reader regrades only what's still open.</div>`:"");
+    if(total===f.parts.length){ markDone("frq_"+f.id); fb.innerHTML+=`<div class="confetti">🎉 ${total}/${total} — a perfect FRQ. Stamped!</div>`; }
+  }catch(e){ fb.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+}
+/* data challenge (multi-stimulus + capstone) */
+function renderDataChallenge(box){
+  const D = U.stage3.dataChallenge;
+  let lvl=0; const notes=[];
+  box.innerHTML=`<div class="card"><h3>${D.icon} ${esc(D.title)} <span class="tag dok3">DOK 3</span></h3>
+   <p class="small muted">${esc(D.intro)}</p>
+   <div id="dcarea"></div></div>`;
+  const show=()=>{
+    if(!$("#dcarea")) return;
+    if(lvl<D.levels.length){
+      const L=D.levels[lvl];
+      $("#dcarea").innerHTML = svgStim(L.stim) +
+       `<p class="small muted" style="margin-top:6px">${esc(L.note)}</p>
+        <p><b>${esc(L.prompt||("Describe what you observe in: "+L.name))}</b></p>
+        <textarea id="dcnote"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn" onclick="window.__dcNext()">Next →</button></div>`;
+      window.__dcNext=()=>{ const t=$("#dcnote").value.trim(); if(!t){alert("Write your observation first — that's the evidence trail.");return;} notes.push(t); lvl++; show(); };
+    } else {
+      $("#dcarea").innerHTML = `<div class="grid3">${D.levels.map(L=>svgStim(L.stim)).join("")}</div>
+        <p style="margin-top:10px"><b>Capstone:</b> ${esc(D.finalQ)}</p>
+        <textarea id="dcfinal" style="min-height:130px"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn gold" onclick="window.__dcGrade()">Submit to the reader</button></div><div id="dcfb"></div>`;
+      window.__dcGrade=async ()=>{
+        const ans=$("#dcfinal").value.trim(), fb=$("#dcfb");
+        if(!ans){fb.innerHTML=`<div class="feedback-bad">Write the capstone answer first.</div>`;return;}
+        if(!hasKey()){ fb.innerHTML=keyBanner()+selfCheckHTML(D.pts); return; }
+        fb.innerHTML=spinnerHTML("Grading the capstone…");
+        try{
+          const j=await askClaude(GRADER_PERSONA,
+`Task: ${D.finalQ}
+
+The student first wrote these stage-by-stage observations:
+${D.levels.map((L,i)=>`${L.name}: """${notes[i]}"""`).join("\n")}
+
+Rubric (1 pt each):
+${D.pts.map((p,i)=>(i+1)+". "+p).join("\n")}
+
+Capstone answer: """${ans}"""
+
+Reply ONLY with JSON: {"points":[{"n":1,"earned":true,"reason":"..."},...],"praise":"...","fix":"..."}`,
+            {json:true, maxTokens:1000});
+          const earned=j.points.filter(p=>p.earned).length;
+          fb.innerHTML=j.points.map(p=>`<div class="gr-row"><div class="gr-ic">${p.earned?"✅":"❌"}</div><div class="gr-pt">Point ${p.n}</div><div class="small">${esc(p.reason)}</div></div>`).join("")+
+            `<div class="feedback-good"><b>${earned}/${D.pts.length}.</b> ${esc(j.praise)}</div>`+
+            (earned<D.pts.length?`<div class="feedback-bad">${esc(j.fix)}</div><button class="btn sm gold" onclick="window.__dcGrade()">Revise & resubmit ↺</button>`:"");
+          if(earned===D.pts.length){ markDone("datachal"); fb.innerHTML+=`<div class="confetti">🎉 Challenge cleared — stamped.</div>`; }
+        }catch(e){ fb.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+      };
+    }
+  };
+  show();
+}
+
+/* ================= STAGE 4 ================= */
+function renderStage4(app){
+  app.innerHTML=`<div class="card"><h2>Stage IV · ${esc(U.stage4.name)} <span class="tag dok4">DOK 4</span></h2>
+   <p class="small muted">Learning target: <i>${esc(U.stage4.target)}</i> Success = <b>explore and explain with examples and evidence</b>.</p>
+   ${keyBanner()}
+   <div class="row">
+     <button class="btn" onclick="s4tab('debate')">⚔️ ${esc(U.stage4.debate.title)}</button>
+     <button class="btn" onclick="s4tab('sketch')">${U.stage4.sketch.icon} ${esc(U.stage4.sketch.title)}</button>
+   </div></div><div id="s4box"></div>`;
+  s4tab("debate");
+}
+function s4tab(w){ const b=$("#s4box"); b.innerHTML=""; (w==="debate"?renderDebate:renderSketch)(b); }
+/* debate */
+let DB=null;
+function renderDebate(box){
+  const D=U.stage4.debate;
+  box.innerHTML=`<div class="card"><h3>⚔️ ${esc(D.title)}</h3>
+   <p class="small muted">${esc(D.intro)}</p>
+   <div class="row"><select id="dbtopic">${D.topics.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join("")}</select>
+   <button class="btn gold" onclick="startDebate()">Take the podium ▶</button></div>
+   <div id="dbarea" style="margin-top:12px"></div></div>`;
+}
+async function startDebate(){
+  const D=U.stage4.debate;
+  if(!hasKey()){ $("#dbarea").innerHTML=keyBanner(); return; }
+  DB={topic:D.topics[+$("#dbtopic").value], round:0, history:[], mine:[]};
+  $("#dbarea").innerHTML=`<div class="chatbox" id="dbchat"></div><div id="dbinput"></div>`;
+  addMsg("judge","THE JUDGE", `Debate topic — ${DB.topic}\nClaude argues as ${D.aiRole}. You speak as ${D.myRole}. Three rounds. Make claims, give reasoning, cite real-world evidence.`);
+  await claudeDebateTurn(`Open the debate: 3-5 punchy sentences arguing your position with at least one real-world example. Stay in character.`);
+  showDebateInput();
+}
+function addMsg(cls, who, text){
+  const c=$("#dbchat"); if(!c) return;
+  c.appendChild(el("div",{class:"msg "+cls},`<div class="who">${esc(who)}</div>${esc(text)}`));
+  c.scrollTop=c.scrollHeight;
+}
+async function claudeDebateTurn(instruction){
+  const D=U.stage4.debate;
+  addMsg("ai","CLAUDE · "+D.aiRole.toUpperCase(),"…");
+  const c=$("#dbchat");
+  try{
+    const sys=`${D.persona} Topic: ${DB.topic}. Keep replies 3-6 sentences, vivid, specific, respectful but competitive. You may not invent facts. If the student makes a strong point, concede its force before counterattacking.`;
+    const txt=await askClaude(sys, instruction, {history:DB.history, maxTokens:600});
+    DB.history.push({role:"user",content:instruction},{role:"assistant",content:txt});
+    c.lastChild.remove(); addMsg("ai","CLAUDE · "+D.aiRole.toUpperCase(), txt);
+  }catch(e){ c.lastChild.remove(); addMsg("judge","ERROR", e.message); }
+}
+function showDebateInput(){
+  const D=U.stage4.debate;
+  $("#dbinput").innerHTML=`<textarea id="dbsay" placeholder="Round ${DB.round+1}/3 — your rebuttal as ${esc(D.myRole)} (claim → reasoning → real-world evidence)…"></textarea>
+   <div class="row" style="margin-top:6px"><button class="btn" onclick="debateReply()">Deliver rebuttal ⚔️</button></div>`;
+}
+async function debateReply(){
+  const D=U.stage4.debate;
+  const t=$("#dbsay").value.trim(); if(!t) return;
+  DB.mine.push(t); addMsg("me","YOU · "+D.myRole.toUpperCase(), t); DB.round++;
+  $("#dbinput").innerHTML=spinnerHTML("Opponent preparing…");
+  if(DB.round<3){
+    await claudeDebateTurn(`The student rebutted: """${t}""" — counter it in character, escalate with a new example.`);
+    showDebateInput();
+  } else {
+    await claudeDebateTurn(`The student's final rebuttal: """${t}""" — give a brief closing statement (2-3 sentences), then yield to the judge.`);
+    $("#dbinput").innerHTML=spinnerHTML("The Judge is writing the decision…");
+    try{
+      const j=await askClaude(GRADER_PERSONA,
+`You are now THE JUDGE of a debate (topic: ${DB.topic}; Claude argued as ${D.aiRole}, the student as ${D.myRole}).
+Write a judge's decision in the exact style of AP scoring commentary. The student's three rebuttals were:
+Round 1: """${DB.mine[0]}"""
+Round 2: """${DB.mine[1]}"""
+Round 3: """${DB.mine[2]}"""
+
+Requirements: QUOTE at least three of the student's own sentences/phrases verbatim (in quotation marks) and evaluate each as an AP reader would (claim? reasoning? evidence?). Score each round 0-2 (claim-reasoning-evidence), give a total out of 6, declare a winner honestly (Claude wins if the student's argumentation was weak), and end with one sentence connecting the debate to the real world today. Reply ONLY with JSON: {"decision":"the full commentary text","score":0-6,"winner":"student"|"claude"}`,
+        {json:true, maxTokens:1200});
+      $("#dbinput").innerHTML="";
+      addMsg("judge","THE JUDGE'S DECISION — "+j.score+"/6 — winner: "+j.winner.toUpperCase(), j.decision);
+      if(j.score>=4){ markDone("debate"); addMsg("judge","🎉","Stamped: The Great Debate complete."); }
+      else addMsg("judge","REMATCH?","Score 4+/6 to stamp this. The podium awaits.");
+    }catch(e){ $("#dbinput").innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+  }
+}
+/* sketch + Socratic interview */
+let VM=null;
+function renderSketch(box){
+  const S=U.stage4.sketch;
+  box.innerHTML=`<div class="card"><h3>${S.icon} ${esc(S.title)}</h3>
+   <p class="small muted">${esc(S.intro)}</p>
+   <canvas id="vmap" width="640" height="360"></canvas>
+   <div class="row" style="margin-top:6px">
+     <button class="btn sm ghost" onclick="vmClear()">Clear sketch</button>
+     <input type="text" id="vmname" placeholder="${esc(S.namePlaceholder)}" style="flex:1; min-width:200px">
+   </div>
+   <p style="margin-top:10px"><b>${esc(S.traitsLabel)}</b></p>
+   <textarea id="vmtraits" placeholder="1) …  2) …  3) …"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn gold" onclick="vmSubmit()">Begin the interview 🎙️</button></div>
+   <div id="vmchat" style="margin-top:12px"></div></div>`;
+  const cv=$("#vmap"), ctx=cv.getContext("2d");
+  ctx.fillStyle="#f3ecd8"; ctx.fillRect(0,0,640,360);
+  ctx.strokeStyle="#c9b98a"; for(let x=0;x<640;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,360);ctx.stroke();}
+  for(let y=0;y<360;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(640,y);ctx.stroke();}
+  ctx.strokeStyle="#a33b2e"; ctx.lineWidth=3; ctx.lineJoin="round";
+  let drawing=false, drew=false;
+  const pos=e=>{ const r=cv.getBoundingClientRect(); const p=e.touches?e.touches[0]:e;
+    return [(p.clientX-r.left)*640/r.width,(p.clientY-r.top)*360/r.height]; };
+  const down=e=>{drawing=true; drew=true; const [x,y]=pos(e); ctx.beginPath(); ctx.moveTo(x,y); e.preventDefault();};
+  const move=e=>{if(!drawing)return; const [x,y]=pos(e); ctx.lineTo(x,y); ctx.stroke(); e.preventDefault();};
+  const up=()=>drawing=false;
+  cv.onmousedown=down; cv.onmousemove=move; cv.onmouseup=cv.onmouseleave=up;
+  cv.ontouchstart=down; cv.ontouchmove=move; cv.ontouchend=up;
+  window.vmClear=()=>{ renderSketch($("#s4box")); };
+  window.__vmDrew=()=>drew;
+}
+async function vmSubmit(){
+  const S=U.stage4.sketch;
+  const name=$("#vmname").value.trim(), traits=$("#vmtraits").value.trim(), chat=$("#vmchat");
+  if(!name||!traits){ chat.innerHTML=`<div class="feedback-bad">${esc(S.needBoth)}</div>`; return; }
+  if(!window.__vmDrew()){ chat.innerHTML=`<div class="feedback-bad">Sketch first — even a rough version. Commit to the drawing; that's the point.</div>`; return; }
+  if(!hasKey()){ chat.innerHTML=keyBanner(); return; }
+  VM={history:[], n:0};
+  chat.innerHTML=`<div class="chatbox" id="vmchatbox"></div><div id="vminput"></div>`;
+  VM.sys = S.interviewSys.replace("{NAME}", name).replace("{TRAITS}", traits);
+  $("#vminput").innerHTML=spinnerHTML("The professor is looking at your sketch…");
+  try{
+    const q=await askClaude(VM.sys, `The student has finished the sketch and is ready. Ask question 1.`, {maxTokens:300});
+    VM.history.push({role:"user",content:"The student has finished the sketch and is ready. Ask question 1."},{role:"assistant",content:q});
+    vmAdd("ai","PROFESSOR",q); vmInput();
+  }catch(e){ chat.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+}
+function vmAdd(cls,who,txt){ const c=$("#vmchatbox"); c.appendChild(el("div",{class:"msg "+cls},`<div class="who">${esc(who)}</div>${esc(txt)}`)); c.scrollTop=c.scrollHeight; }
+function vmInput(){ $("#vminput").innerHTML=`<textarea id="vmsay" placeholder="Your answer…"></textarea><div class="row" style="margin-top:6px"><button class="btn" onclick="vmReply()">Answer</button></div>`; }
+async function vmReply(){
+  const t=$("#vmsay").value.trim(); if(!t) return;
+  vmAdd("me","YOU",t); VM.n++;
+  $("#vminput").innerHTML=spinnerHTML("…");
+  const instr = VM.n<3 ? `Student's answer: """${t}""" — briefly acknowledge, then ask question ${VM.n+1}.` :
+    `Student's final answer: """${t}""" — now give the closing reflection as instructed.`;
+  try{
+    const r=await askClaude(VM.sys, instr, {history:VM.history, maxTokens:500});
+    VM.history.push({role:"user",content:instr},{role:"assistant",content:r});
+    vmAdd(VM.n<3?"ai":"judge", VM.n<3?"PROFESSOR":"PROFESSOR — CLOSING REFLECTION", r);
+    if(VM.n<3) vmInput(); else { $("#vminput").innerHTML=""; markDone("sketch"); vmAdd("judge","🎉","Stamped."); }
+  }catch(e){ $("#vminput").innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+}
+
+/* ================= STAGE 5: BOSS ================= */
+let BOSS=null;
+function renderStage5(app){
+  app.innerHTML=`<div class="card"><h2>Stage V · Boss Battle <span class="tag">Personal Progress Check</span></h2>
+   <p class="small muted">Mirrors AP Classroom's PPC ${U.num}: <b>20 multiple-choice</b> + <b>1 stimulus FRQ</b> graded by the cold reader. Your report breaks results down by topic and learning objective.</p>
+   ${keyBanner()}
+   ${P.boss?`<div class="banner info">Last run: ${P.boss.mc}/20 MC · FRQ ${P.boss.frq==null?"—":P.boss.frq+"/"+U.stage3.frqs[0].parts.length}</div>`:""}
+   <button class="btn red" onclick="startBoss()">⚔️ Enter the arena</button>
+   <div id="bossarea" style="margin-top:14px"></div></div>`;
+}
+function startBoss(){
+  BOSS={order:shuffle(BOSS_MC.map((q,i)=>i)), idx:0, right:[], wrong:[]};
+  bossQ();
+}
+function bossQ(){
+  const area=$("#bossarea");
+  if(!area) return;
+  if(BOSS.idx>=BOSS.order.length) return bossFRQ();
+  const q=BOSS_MC[BOSS.order[BOSS.idx]];
+  area.innerHTML=`<p class="small muted">Question ${BOSS.idx+1}/20</p><p><b>${esc(q.q)}</b></p>`+
+    q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("");
+  area.querySelectorAll(".opt").forEach(b=>{
+    b.onclick=()=>{ const i=+b.dataset.i;
+      area.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      b.classList.add(i===q.a?"right":"wrong");
+      if(i===q.a) BOSS.right.push(q); else { BOSS.wrong.push(q); area.querySelector(`[data-i="${q.a}"]`).classList.add("right"); }
+      setTimeout(()=>{BOSS.idx++; bossQ();}, i===q.a?450:1300); };
+  });
+}
+function bossFRQ(){
+  const f=U.stage3.frqs[0];
+  $("#bossarea").innerHTML=`<div class="banner info"><b>MC complete: ${BOSS.right.length}/20.</b> Now the stimulus FRQ — answer all parts, one submission, exam conditions.</div>
+   ${svgStim(f.stim)}
+   <p class="small muted">${esc(f.intro)}</p>
+   ${f.parts.map(p=>`<p style="margin-top:8px"><b>${p.k}.</b> ${esc(p.q)}</p><textarea id="bfrq${p.k}"></textarea>`).join("")}
+   <div class="row" style="margin-top:8px"><button class="btn gold" onclick="bossGrade()">Submit the whole booklet</button>
+   <button class="btn ghost" onclick="bossReport(null)">Skip FRQ → report MC only</button></div><div id="bossfb"></div>`;
+}
+async function bossGrade(){
+  const f=U.stage3.frqs[0], fb=$("#bossfb");
+  const answers=f.parts.map(p=>({k:p.k, q:p.q, pt:p.pt, a:$("#bfrq"+p.k).value.trim()}));
+  if(answers.some(x=>!x.a)){ fb.innerHTML=`<div class="feedback-bad">Exam conditions: every part needs an answer (even a brave guess).</div>`; return; }
+  if(!hasKey()){ fb.innerHTML=keyBanner(); return; }
+  fb.innerHTML=spinnerHTML("Reading all parts…");
+  try{
+    const j=await askClaude(GRADER_PERSONA,
+`Stimulus: ${f.intro} ${f.stimDesc||""}
+
+Grade all ${f.parts.length} parts, 1 point each, cold:
+${answers.map(x=>`Part ${x.k}: ${x.q}\nRubric: ${x.pt}\nStudent: """${x.a}"""`).join("\n\n")}
+
+Reply ONLY with JSON: {"parts":[{"k":"A","earned":true,"reason":"..."},...],"overall":"warm 2-3 sentence wrap-up"}`,
+      {json:true, maxTokens:1800});
+    const sc=j.parts.filter(p=>p.earned).length;
+    fb.innerHTML=j.parts.map(p=>`<div class="gr-row"><div class="gr-ic">${p.earned?"✅":"❌"}</div><div class="gr-pt">Part ${p.k}</div><div class="small">${esc(p.reason)}</div></div>`).join("");
+    bossReport(sc, j.overall);
+  }catch(e){ fb.innerHTML=`<div class="feedback-bad">AI error: ${esc(e.message)}</div>`; }
+}
+function bossReport(frqScore, overall){
+  P.boss={mc:BOSS.right.length, frq:frqScore}; save();
+  const byTopic={};
+  Object.keys(TOPICS).forEach(t=>byTopic[t]={r:0,w:0});
+  BOSS.right.forEach(q=>{ if(byTopic[q.t]) byTopic[q.t].r++; });
+  BOSS.wrong.forEach(q=>{ if(byTopic[q.t]) byTopic[q.t].w++; });
+  const rows=Object.keys(TOPICS).map(t=>{
+    const {r,w}=byTopic[t]; const tot=r+w; if(!tot) return "";
+    const pct=Math.round(100*r/tot);
+    const loop = pct<100 ? `<a href="#" onclick="go('stage1');return false;">drill vocab</a> · <a href="#" onclick="go('stage2');return false;">reapply</a>` : "—";
+    return `<tr><td>${t} ${esc(TOPICS[t].name)}</td><td>${TOPICS[t].lo}</td><td>${r}/${tot} (${pct}%)</td><td class="small">${loop}</td></tr>`;
+  }).join("");
+  const mcPct=Math.round(100*BOSS.right.length/20);
+  const maxFrq=U.stage3.frqs[0].parts.length;
+  const passed = mcPct>=80 && (frqScore==null || frqScore>=maxFrq-2);
+  $("#bossarea").insertAdjacentHTML("beforeend", `
+   <div class="card" style="margin-top:14px"><h2>📜 Expedition Report</h2>
+    <div class="bigscore">${BOSS.right.length}/20 MC ${frqScore!=null?`· ${frqScore}/${maxFrq} FRQ`:""}</div>
+    ${overall?`<p class="muted" style="text-align:center">${esc(overall)}</p>`:""}
+    <table class="report"><tr><th>Topic</th><th>LO</th><th>MC score</th><th>Loop back</th></tr>${rows}</table>
+    ${passed?`<div class="confetti" style="margin-top:12px">🏅🌍 PASSPORT COMPLETE — Unit ${U.num} conquered. 🌍🏅</div>`:`<div class="banner warn" style="margin-top:12px">80%+ MC (and a strong FRQ) earns the passport seal. The loop-back links target your weakest topics.</div>`}
+   </div>`);
+  if(passed) markDone("boss");
+}
+
+/* ---------- init ---------- */
+renderNav(); go("home");
+
+</script>
+</html>
